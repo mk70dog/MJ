@@ -97,8 +97,7 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603b3,transparent 22%),linear-gradient(80deg,#0d060399,transparent 30%)}
 #top h1{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-17%);width:min(74vw,104vh);margin:0;filter:drop-shadow(0 12px 10px #000b)}#top h1 img{position:static;display:block;height:auto}
 #tb{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(270px,27vw);display:grid;gap:13px}
-#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 var(--fh);min-height:70px;padding:5px 8px 7px;border-radius:5px;background:url(fuda-wood.webp) center/100% 100%;color:#28130a;text-shadow:0 1px 0 #f0d6a880,0 0 1px #28130a80;filter:drop-shadow(-3px 7px 6px #000a)}
-#tb button.go{background-image:url(fuda-red.webp);color:#f6e7c8;text-shadow:0 -1px 1px #2c0603,0 1px 0 #d0604440}
+#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 var(--fh);min-height:70px;padding:5px 8px 7px;border-radius:5px;background:url(fuda-long.webp) center/100% 100%;color:#f6e7c8;text-shadow:0 -1px 1px #1a0c05;filter:drop-shadow(-3px 7px 6px #000a)}
 #tb button:active{transform:translateY(2px)}
 #tb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#tb div button{font-size:20px;min-height:54px;padding:4px;background-image:url(fuda-dark.webp);color:#f0dcb0;text-shadow:0 -1px 1px #1a0c05}
 @media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(97vw,78vh);transform:translate(-50%,-3%)}
@@ -647,7 +646,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2026-12-31 8';
+const VER='2026-12-31 9';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');

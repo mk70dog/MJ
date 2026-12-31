@@ -657,7 +657,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 3';
+const VER='2027-01-01 4';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -951,7 +951,7 @@ function diceMove(kind,j,n0,n1,who,k){
   }};
 }
 let spin=0;
-function throwDice(from,to,who,done,kind='roll'){
+function throwDice(from,to,who,done,kind='toss'){
   const id=++spin;diceFit();const k=[1.12,1,.62][S.spd],mv=[0,1].map(j=>diceMove(kind,j,from[j],to[j],who,k)),as=[],o={fill:'both',easing:'linear'};
   mv.forEach((m,j)=>{
     const n=Math.max(2,Math.round(m.T/16.67)),F=Array.from({length:n+1},(_,i)=>look(m.at(i===n?m.T+1:m.T*i/n))),d=DD[j],T={...o,duration:m.T};

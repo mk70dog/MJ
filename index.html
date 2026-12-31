@@ -81,7 +81,10 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 .m1,.m3{flex-direction:row;flex-wrap:wrap;gap:5px 10px}.m1{justify-content:flex-end}#nav{flex-direction:row}#info{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}}
 @media(max-width:600px){body{font-size:17px}button{font-size:17px}.nm{font-size:15px}.nm em{padding:0 4px}#hand .dr{margin-left:4px}#hand em{font-size:13px;line-height:20px;top:-27px;padding:0 3px}#hand{padding-top:26px}.nm{gap:5px;padding:0 4px}#bar{flex-wrap:wrap}#hint{flex-basis:100%}#act{flex:1}#nav button{padding:4px 8px}#h1,#h3,#h2{display:none}#hand .mine{margin-left:6px;gap:4px}.say{font-size:40px}#info{font-size:15px}#info svg{width:26px;height:36px}}
 #dice{position:absolute;inset:0;overflow:hidden;contain:strict;z-index:60;pointer-events:none;--c:clamp(62px,9.5vw,100px)}#dice[hidden]{display:none}
-#dice canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%}
+#dice .sc{position:absolute;inset:0;z-index:1}
+.die,.dsh{position:absolute;left:50%;top:50%;width:var(--k);height:var(--k);margin:calc(var(--k)/-2);will-change:transform}
+.die{transform-style:preserve-3d}.die canvas,.die i{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.die i{background:#cdbd90}
+.dsh{width:calc(var(--k)*2.5);height:calc(var(--k)*2);margin:calc(var(--k)*-1) calc(var(--k)*-1.25);background:radial-gradient(closest-side,#000a 28%,#0006 55%,#0000)}
 #dice p{position:absolute;left:50%;top:calc(50% + var(--c)*.62);transform:translateX(-50%);white-space:nowrap;margin:0;font:800 clamp(20px,3vw,32px)/1.35 var(--fh);color:#fff3d2;text-align:center;background:#1c0f08e0;border:2px solid #7a4a28;border-radius:8px;padding:8px 24px;box-shadow:0 6px 16px #0008;min-width:min(420px,84vw)}#dice p b{color:#ffe27a;font-size:1.25em}
 </style>
 <div id="app">
@@ -89,7 +92,7 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 <div class="line h2"><div class="melds m2"></div><div class="wl hd" id="h2"></div><p class="p2"></p></div><div class="line w2"><div class="wl" id="w2"></div></div>
 <div class="hc h3"><div class="wl v hd" id="h3"></div><div class="melds rt r3"></div></div><div class="wl v w3" id="w3"></div><section class="seat s3"></section>
 <section class="seat s2"></section><section class="seat s0"></section>
-<div id="dice" hidden><canvas></canvas><p></p></div><section class="seat s1"></section><div class="wl v w1" id="w1"></div><div class="hc h1"><div class="melds rt r1"></div><div class="wl v hd" id="h1"></div></div>
+<div id="dice" hidden><div class="sc"></div><p></p></div><section class="seat s1"></section><div class="wl v w1" id="w1"></div><div class="hc h1"><div class="melds rt r1"></div><div class="wl v hd" id="h1"></div></div>
 <div class="line w0"><div class="wl" id="w0"></div><p class="p0"></p></div>
 <div class="pr"><div id="nav"><button id="bM">メニュー</button><button id="bY">役</button></div><p class="p1"></p><div class="melds m1"></div><div class="melds all"></div></div></main>
 <section id="low" aria-label="あなたの手牌"><div id="bar"><div id="hint" aria-live="polite"></div><div id="act"></div></div><div id="hand"></div></section>
@@ -654,7 +657,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 2';
+const VER='2027-01-01 3';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -881,78 +884,96 @@ const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])
 const rot=([x,y,z],t)=>{const c=Math.cos(t),s=Math.sin(t),k=1-c;return[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]]};
 const FUP={1:rot([1,0,0],0),6:rot([1,0,0],Math.PI),2:rot([1,0,0],-Math.PI/2),5:rot([1,0,0],Math.PI/2),3:rot([0,1,0],-Math.PI/2),4:rot([0,1,0],Math.PI/2)};
 const SE=Math.sin(1.02),CE=Math.cos(1.02),LX=[-.33,-.4,.855];   // 見下ろす角度と光の向き
-let TX=null;
-function diceTex(){
-  const mk=f=>{const c=document.createElement('canvas');c.width=c.height=200;f(c.getContext('2d'));return c};
-  const rr=(g,m,q)=>{g.beginPath();g.moveTo(m+q,m);g.arcTo(200-m,m,200-m,200-m,q);g.arcTo(200-m,200-m,m,200-m,q);g.arcTo(m,200-m,m,m,q);g.arcTo(m,m,200-m,m,q);g.closePath()};
-  TX={dark:mk(g=>{g.fillStyle='#2b1808';rr(g,1,24);g.fill()})};
-  for(let n=1;n<7;n++)TX[n]=mk(g=>{
-    const b=g.createRadialGradient(88,80,20,100,100,150);b.addColorStop(0,'#fffcf2');b.addColorStop(.62,'#f5ecd4');b.addColorStop(1,'#d8c89c');g.fillStyle=b;rr(g,1,24);g.fill();
+// ===== サイコロの動き =====
+// 1コマずつの姿勢を先に全部計算し、transform の動きとして画面側に渡す。転がるあいだ、本体の処理は使わない
+const CAM=[[1,0,0],[0,-SE,-CE],[0,-CE,SE]];
+const diceSize=()=>Math.max(62,Math.min(100,innerWidth*.095));
+const m3=(M,t)=>`matrix3d(${M[0][0].toFixed(4)},${M[1][0].toFixed(4)},${M[2][0].toFixed(4)},0,${M[0][1].toFixed(4)},${M[1][1].toFixed(4)},${M[2][1].toFixed(4)},0,${M[0][2].toFixed(4)},${M[1][2].toFixed(4)},${M[2][2].toFixed(4)},0,${t[0].toFixed(2)},${t[1].toFixed(2)},${t[2].toFixed(2)},1)`;
+let DD=null;
+function diceDom(){
+  const sc=document.querySelector('#dice .sc');if(DD)return DD;
+  const mk=(n,dark)=>{const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d'),rr=()=>{g.beginPath();g.moveTo(25,1);g.arcTo(199,1,199,199,24);g.arcTo(199,199,1,199,24);g.arcTo(1,199,1,1,24);g.arcTo(1,1,199,1,24);g.closePath()};
+    if(dark){g.fillStyle='#2b1808';rr();g.fill();return c}
+    const b=g.createRadialGradient(88,80,20,100,100,150);b.addColorStop(0,'#fffcf2');b.addColorStop(.62,'#f5ecd4');b.addColorStop(1,'#d8c89c');g.fillStyle=b;rr();g.fill();
     for(const[x,y]of PIP[n]){const q=n===1?33:18.5,X=x*2,Y=y*2,h=g.createRadialGradient(X-q*.25,Y-q*.35,q*.1,X,Y,q);
       h.addColorStop(0,n===1?'#8f1408':'#08080c');h.addColorStop(1,n===1?'#cf2d1b':'#30303a');g.fillStyle='#fffdf6';g.beginPath();g.arc(X,Y+2.5,q,0,7);g.fill();g.fillStyle=h;g.beginPath();g.arc(X,Y,q,0,7);g.fill()}
+    return c};
+  const sh=[0,1].map(()=>{const e=document.createElement('div');e.className='dsh';sc.append(e);return e});
+  DD=[0,1].map(j=>{
+    const e=document.createElement('div');e.className='die';const dk={},all=[];
+    for(const n in FC){const css=v=>[v[0],-v[1],v[2]],[N_,U,V]=FC[n].map(css),M=[0,1,2].map(i=>[U[i],V[i],N_[i]]);
+      const i=document.createElement('i'),f=mk(+n),d=mk(0,1);dk[n]=d;e.append(i,f,d);all.push([i,M,N_,.483],[f,M,N_,.5],[d,M,N_,.501])}
+    sc.append(e);return{e,sh:sh[j],dk,all};
   });
+  return DD;
 }
-// D=[{x,y,z,R}] を描く。x,y は中央からの位置、z は床からの高さ
-function drawDice(D){
-  const e=$('dice'),c=e.firstElementChild,g=c.getContext('2d'),W=e.clientWidth,H=e.clientHeight,q=Math.min(2,devicePixelRatio||1);
-  if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}
-  if(!TX)diceTex();
-  const a=diceSize()/2,ox=W/2,oy=H/2-a*.35;
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
-  const P=(x,y,z)=>[(ox+x)*q,(oy-y*SE-z*CE)*q];
-  for(const d of D){   // 影：高いほど薄く広い
-    const [x,y]=P(d.x+a*.3+d.z*.25,d.y-a*.1,0),f=1/(1+d.z/a*.9),w=a*(1.75+d.z/a*.35)*q;
-    g.save();g.translate(x,y);g.scale(1,.8);const s=g.createRadialGradient(0,0,w*.25,0,0,w);s.addColorStop(0,`rgba(0,0,0,${.62*f})`);s.addColorStop(.55,`rgba(0,0,0,${.34*f})`);s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(-w,-w,2*w,2*w);g.restore();
-  }
-  for(const d of [...D].sort((m,n)=>n.y-m.y)){
-    const zc=d.z+a*(Math.abs(d.R[2][0])+Math.abs(d.R[2][1])+Math.abs(d.R[2][2])),F=[];   // いちばん低い角が床に着く高さ
-    for(const n in FC){const N_=app(d.R,FC[n][0]);if(-N_[1]*CE+N_[2]*SE>0.001)F.push([n,N_,app(d.R,FC[n][1]),app(d.R,FC[n][2])])}
-    for(const pass of[0,1])for(const[n,v,U,V]of F){
-      const k=pass?1:.965,o=P(d.x+a*k*v[0],d.y+a*k*v[1],zc+a*k*v[2]),t=a*k*q/100;
-      g.setTransform(U[0]*t,(-U[1]*SE-U[2]*CE)*t,V[0]*t,(-V[1]*SE-V[2]*CE)*t,o[0],o[1]);
-      if(!pass){g.fillStyle='#cdbd90';g.fillRect(-100,-100,200,200);continue}
-      g.drawImage(TX[n],-100,-100);
-      const l=Math.max(0,v[0]*LX[0]+v[1]*LX[1]+v[2]*LX[2]);g.globalAlpha=Math.max(0,.40-.42*l);g.drawImage(TX.dark,-100,-100);g.globalAlpha=1;
-    }
-  }
+let dSize=0;
+function diceFit(){const c=diceSize();diceDom();if(c===dSize)return;dSize=c;$('dice').style.setProperty('--k',c+'px');for(const d of DD)for(const[e,M,n,k]of d.all)e.style.transform=m3(M,n.map(v=>v*c*k))}
+// 姿勢 {x,y,z,R} → 立方体・影・面の暗さ
+function look(p){
+  const a=dSize/2,R=p.R,zc=p.z+a*(Math.abs(R[2][0])+Math.abs(R[2][1])+Math.abs(R[2][2])),K_=mul(CAM,R).map(r=>[r[0],-r[1],r[2]]);   // いちばん低い角が床に着く高さ
+  const o={t:m3(K_,app(CAM,[p.x,p.y,zc]).map((v,i)=>i===1?v+a*.35:v)),d:{}},g=app(CAM,[p.x+a*.3+p.z*.25,p.y-a*.1,0]),f=1+p.z/a*.2;
+  o.s=`translate3d(${g[0].toFixed(2)}px,${(g[1]+a*.35).toFixed(2)}px,0) scale(${f.toFixed(3)})`;o.so=(1/(1+p.z/a*.9)).toFixed(3);
+  for(const n in FC){const v=app(R,FC[n][0]),l=Math.max(0,v[0]*LX[0]+v[1]*LX[1]+v[2]*LX[2]);o.d[n]=Math.max(0,.40-.42*l).toFixed(3)}
+  return o;
 }
-const diceSize=()=>Math.max(62,Math.min(100,innerWidth*.095));
+const pose=(j,p)=>{const o=look(p),d=DD[j];d.e.style.transform=o.t;d.sh.style.transform=o.s;d.sh.style.opacity=o.so;for(const n in FC)d.dk[n].style.opacity=o.d[n]};
 const restAt=(n,j)=>({x:(j?.86:-.86)*diceSize(),y:0,z:0,R:mul(rot([0,0,1],j?-.2:.24),FUP[n])});
+// 姿勢 A から B へ、最短の回り方でつなぐ（m=0..1）
+function between(A,B){
+  const D=mul(B,[0,1,2].map(i=>A.map(r=>r[i]))),t=Math.acos(Math.max(-1,Math.min(1,(D[0][0]+D[1][1]+D[2][2]-1)/2)));let x;
+  if(t<1e-4)return()=>B;
+  if(t>3.1){const i=[0,1,2].sort((p,q)=>D[q][q]-D[p][p])[0];x=[0,1,2].map(k=>D[k][i]+(k===i?1:0))}else x=[D[2][1]-D[1][2],D[0][2]-D[2][0],D[1][0]-D[0][1]];
+  const l=Math.hypot(...x);x=x.map(v=>v/l);return m=>mul(rot(x,t*m),A);
+}
+// 動き方：roll=床を転がる  spin=こまのように回って倒れる  toss=軽く投げて弾む
+function diceMove(kind,j,n0,n1,who,k){
+  const s=dSize,a=s/2,e=$('dice'),W=e.clientWidth,H=e.clientHeight,g=restAt(n0,j),f=restAt(n1,j),q=j?1:-1,sm=m=>m*m*m*(m*(6*m-15)+10);
+  if(kind==='spin'){
+    const T=(1750+j*170)*k,turn=q*(Math.PI*2*3+(j?.6:0)),tw=between(g.R,f.R),at0=rot([0,0,1],turn).map(x=>x.slice()),inv=[0,1,2].map(i=>at0.map(x=>x[i])),st=between(inv,[[1,0,0],[0,1,0],[0,0,1]]);
+    return{T,hits:[[T*.02,.16],[T*.86,.14],[T*.96,.2]],at:t=>{
+      const u=Math.min(1,t/T),w=1-u,sp=Math.pow(w,2.1),up=sm(Math.min(1,u/.14)),ti=.62*up*(u<.62?1:1-sm((u-.62)/.38)),dir=turn*sp*1.3;
+      const A=mul(rot([Math.cos(dir),Math.sin(dir),0],ti),rot([0,0,1],turn*sp));
+      return{x:f.x,y:Math.sin(u*Math.PI)*a*.5,z:a*.55*Math.sin(Math.min(1,u/.3)*Math.PI)*(u<.3),R:mul(A,mul(st(sm(Math.min(1,u/.5))),tw(sm(Math.min(1,u/.5)))))}}};
+  }
+  const v=[[0,1],[-1,0],[0,-1],[1,0]][who],L=Math.min(3.3*s,who%2?W/2-s*.8:H/2/SE-s*.35),an=who%2?q*Math.asin(Math.min(.5,.85*s/L))*(who===1?1:-1):q*(.08+Math.random()*.06)*(who?-1:1);
+  const d=[v[0]*Math.cos(an)-v[1]*Math.sin(an),v[0]*Math.sin(an)+v[1]*Math.cos(an)],rx=[-d[1],d[0],0],toss=kind==='toss';
+  const A=480*k,T=(toss?1000+j*110:1450+j*150)*k,h=s*(toss?1.25:.35),ex=toss?5.5:1.6,LAND=toss?[.32,.53,.66]:[.2,.3,.3];
+  const mv=u=>{const w=1-u,rem=toss?.40*w+.60*w*w:.30*w+.70*w*w;let z=0,m;
+    if(u<LAND[0]){m=u/LAND[0];z=h*(1-m*m)}else if(u<LAND[1]){m=(u-LAND[0])/(LAND[1]-LAND[0]);z=h*(toss?.4:.25)*4*m*(1-m)}else if(u<LAND[2]){m=(u-LAND[1])/(LAND[2]-LAND[1]);z=h*.12*4*m*(1-m)}
+    const th=rem*L/a*.785+ex*w*w*w;return{x:f.x-d[0]*L*rem,y:f.y-d[1]*L*rem,z,R:mul(rot(rx,-th),f.R)}};
+  const b=mv(0),S_=190*k;
+  const bw=between(g.R,b.R);
+  return{T:A+T+S_,hits:[...new Set([...LAND,.78,.9,1])].map((l,n)=>[A+l*T,[.32,.24,.18,.14,.12,.2][n]||.18]),at:t=>{
+    if(t<A){const m=sm(t/A);return{x:g.x+(b.x-g.x)*m,y:g.y+(b.y-g.y)*m,z:b.z*m,R:bw(m)}}
+    t-=A;if(t<T)return mv(t/T);
+    const m=Math.min(1,(t-T)/S_),wb=.05*Math.sin(m*Math.PI)*(1-m);return{...f,R:wb>1e-4?mul(rot(rx,wb),f.R):f.R};
+  }};
+}
 let spin=0;
-// 手元に集めて投げ、床を転がって倒れて止まるまで。止まったら done()
-function throwDice(from,to,who,done){
-  const id=++spin,s=diceSize(),a=s/2,e=$('dice'),W=e.clientWidth,H=e.clientHeight,k=[1.12,1,.6][S.spd];
-  const v=[[0,1],[-1,0],[0,-1],[1,0]][who],L=who%2?W/2-s*.7:H/2/SE-s*.35;          // v=進む向き
-  const one=[0,1].map(j=>{
-    const f=restAt(to[j],j),ang=(j?1:-1)*(.10+Math.random()*.10),d=[v[0]*Math.cos(ang)-v[1]*Math.sin(ang),v[0]*Math.sin(ang)+v[1]*Math.cos(ang)];
-    return{f,g:restAt(from[j],j),d,L:L*(1+j*.06),T:(1150+j*130)*k,h:s*(1.0+Math.random()*.3),ex:5.5+Math.random()*2,ax:[-d[1],d[0],0]};
+function throwDice(from,to,who,done,kind='roll'){
+  const id=++spin;diceFit();const k=[1.12,1,.62][S.spd],mv=[0,1].map(j=>diceMove(kind,j,from[j],to[j],who,k)),as=[],o={fill:'both',easing:'linear'};
+  mv.forEach((m,j)=>{
+    const n=Math.max(2,Math.round(m.T/16.67)),F=Array.from({length:n+1},(_,i)=>look(m.at(i===n?m.T+1:m.T*i/n))),d=DD[j],T={...o,duration:m.T};
+    as.push(d.e.animate(F.map(x=>({transform:x.t})),T),d.sh.animate(F.map(x=>({transform:x.s,opacity:x.so})),T));
+    for(const f in FC)as.push(d.dk[f].animate(F.map(x=>({opacity:x.d[f]})),T));
   });
-  const LAND=[.30,.50,.63],A=240*k,hit=new Set();
-  const at=(o,t)=>{
-    const u=Math.min(1,t/o.T),w=1-u,rem=.42*w+.58*w*w;                              // 残りの道のり。最後まで勢いを残し、ぱたりと倒れる
-    let z=0;if(u<LAND[0]){const m=u/LAND[0];z=o.h*(1-m*m)}else if(u<LAND[1]){const m=(u-LAND[0])/(LAND[1]-LAND[0]);z=o.h*.42*4*m*(1-m)}else if(u<LAND[2]){const m=(u-LAND[1])/(LAND[2]-LAND[1]);z=o.h*.13*4*m*(1-m)}
-    let th=rem*o.L/a*.785+o.ex*w*w*w;
-    if(t>o.T){const m=(t-o.T)/(170*k);if(m<1)th=-.075*Math.sin(m*Math.PI)*(1-m)}      // 止まったあとの小さな揺れ
-    return{x:o.f.x-o.d[0]*o.L*rem,y:o.f.y-o.d[1]*o.L*rem,z,R:th?mul(rot(o.ax,-th),o.f.R):o.f.R};
-  };
-  let t0=0;
-  const step=now=>{
-    if(id!==spin)return;if(!t0)t0=now;let t=now-t0;
-    if(t<A){   // 前の目のサイコロを手元へ
-      const m=t/A,q=m*m*(3-2*m);drawDice(one.map(o=>{const b=at(o,0);return{x:o.g.x+(b.x-o.g.x)*q,y:o.g.y+(b.y-o.g.y)*q,z:b.z*q,R:mul(rot(o.ax,-q*1.2),o.g.R)}}));
-    }else{
-      t-=A;drawDice(one.map(o=>at(o,t)));
-      one.forEach((o,j)=>[...LAND,.76,.88,1].forEach((l,n)=>{const c=j+'.'+n;if(t>=l*o.T&&!hit.has(c)){hit.add(c);click([.34,.26,.2,.14,.12,.2][n],3000+Math.random()*900)}}));
-      if(t>one[1].T+190*k){drawDice(one.map(o=>o.f));return done()}
-    }
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+  diceSound(mv.flatMap(m=>m.hits));
+  const end=()=>{if(id===spin){to.forEach((n,j)=>pose(j,restAt(n,j)))}as.forEach(x=>x.cancel());if(id===spin)done()};
+  const last=mv[1].T>mv[0].T?as[8]:as[0];last.onfinish=end;
+}
+// 音は始めにまとめて予約する
+let dBuf=null;
+function diceSound(H){
+  if(!S.snd||!ac)return;
+  dBuf??=[0,1,2,3].map(q=>{const b=ac.createBuffer(1,2400,ac.sampleRate),d=b.getChannelData(0),w=2*Math.PI*(1500+q*330)/ac.sampleRate;for(let i=0;i<2400;i++)d[i]=(Math.sin(i*w)*.55+Math.sin(i*w*1.73)*.3+(Math.random()*2-1)*.35)*Math.exp(-i/(210+q*30));return b});
+  const t0=ac.currentTime+.02;
+  H.forEach(([t,v],i)=>{const n=ac.createBufferSource(),g=ac.createGain();n.buffer=dBuf[i%4];g.gain.value=v*1.5;n.connect(g).connect(ac.destination);n.start(t0+t/1000)});
 }
 function paintDice(){
   const e=$('dice');if(!dz||home){if(!e.hidden){e.hidden=true;spin++;const x=dz&&dz.list[dz.i];if(x&&x.go&&!x.end)x.go=false}return}
   const x=dz.list[dz.i],b=dz.i?dz.list[dz.i-1].d:[6,1];if(e.hidden){e.hidden=false}
-  if(!(dz.k===1&&x.go))drawDice((dz.k?x.d:b).map(restAt));
+  if(!(dz.k===1&&x.go)){diceFit();(dz.k?x.d:b).forEach((n,j)=>pose(j,restAt(n,j)))}
   const h=dz.k===2?x.r:x.t,p=e.lastElementChild;if(p.innerHTML!==h)p.innerHTML=h;
 }
 function rollDice(go){

@@ -85,16 +85,18 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 </div>
 <style>
 #top{position:fixed;inset:0;z-index:4;background:#1b0f09;overflow:hidden}#top[hidden]{display:none}
-#top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}
-#top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603d9,#0d060366 20%,transparent 34%),linear-gradient(90deg,#0d0603b3,transparent 32%)}
-#top h1{position:absolute;z-index:2;left:0;right:0;top:calc(3.2vh + env(safe-area-inset-top,0px));text-align:center;font-size:min(12vw,17vh);line-height:1;color:#fff3d2;white-space:nowrap;text-shadow:0 .025em 0 #a8301f,0 .05em 0 #6b1a10,0 .1em .22em #000}
-#tb{position:absolute;z-index:2;left:max(22px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(270px,27vw);display:grid;gap:12px}
-#tb button{font-size:clamp(20px,2.4vw,27px);min-height:68px;box-shadow:0 4px 12px #0009;padding:8px 10px}#tb button:not(.go):not(.lt){background:#5a2c1af2}
-#tb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tb div button{font-size:18px;min-height:52px;padding:4px}
-@media(orientation:portrait){#top img{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603d9,#0d060366 16%,transparent 28%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{top:calc(5vh + env(safe-area-inset-top,0px));font-size:13.2vw}
-#tb{left:0;right:0;margin:auto;width:min(560px,100% - 28px);bottom:calc(16px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;gap:10px}#tb .wide,#tb div{grid-column:1/3}#tb button{min-height:60px;font-size:clamp(18px,3vw,25px)}#tb div button{min-height:48px;font-size:17px}}
+#top img{width:100%}#top img.bg{position:absolute;inset:0;height:100%;object-fit:cover;object-position:46% 100%}
+#top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603b3,transparent 22%),linear-gradient(80deg,#0d060399,transparent 30%)}
+#top h1{position:absolute;z-index:2;left:50%;top:env(safe-area-inset-top,0px);transform:translate(-50%,-14%);width:min(78vw,112vh);margin:0}#top h1 img{position:static;display:block;height:auto}
+#tb{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(270px,27vw);display:grid;gap:13px}
+#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;min-height:70px;padding:6px 8px 8px;border-radius:7px;background:url(fuda-wood.webp) center/100% 100%;color:#2b160a;text-shadow:0 1px 0 #f3d6a266;filter:drop-shadow(-3px 7px 6px #000a)}
+#tb button.go{background-image:url(fuda-red.webp);color:#f8e6c0;text-shadow:0 -1px 1px #3a0a05}
+#tb button:active{transform:translateY(2px)}
+#tb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#tb div button{font-size:20px;min-height:54px;padding:4px;background-image:url(fuda-dark.webp);color:#f0dcb0;text-shadow:0 -1px 1px #1a0c05}
+@media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(98vw,80vh);transform:translate(-50%,-4%)}
+#tb{left:0;right:0;margin:auto;width:min(560px,100% - 28px);bottom:calc(16px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;gap:11px}#tb .wide,#tb div{grid-column:1/3}#tb button{min-height:62px;font-size:clamp(19px,3.2vw,26px)}#tb div button{min-height:50px;font-size:19px}}
 </style>
-<div id="top"><img src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1>昔ながらの麻雀</h1><nav id="tb"></nav></div>
+<div id="top"><img class="bg" src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1><img src="title-logo.webp" width="1820" height="520" alt="昔ながらの麻雀"></h1><nav id="tb"></nav></div>
 <style>
 #sheet{position:fixed;inset:0;background:#160a06b0;display:grid;place-items:center;padding:14px;z-index:5}#sheet[hidden]{display:none}
 #box{background:var(--ivory);color:#2b1a10;border-radius:14px;width:min(860px,100%);max-height:100%;overflow-y:auto;padding:22px;box-shadow:0 14px 40px #000a}
@@ -612,6 +614,21 @@ $('tb').onclick=e=>{
   if(h==='cont'){setHome(false);run()}else({play:menu,net:online_,yaku,rec,set:setting})[h]();
 };
 const online_=()=>online();
+// アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
+const VER='2026-12-31 1';
+async function update(b){
+  const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
+  if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
+  b.disabled=true;say('確かめています…');
+  try{
+    const u=location.origin+location.pathname,q=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!q.ok)throw 0;
+    const v=/const VER='([^']+)'/.exec(await q.text())?.[1];if(!v)throw 0;
+    if(v===VER){say('最新の版です。');b.disabled=false;return}
+    say('新しい版（'+v+'）に入れ替えています…');save();
+    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
+    location.replace(u+'?v='+encodeURIComponent(v));
+  }catch{say('確かめられませんでした。インターネットにつながっているか見て、もう一度押してください。');b.disabled=false}
+}
 let net=null,reps={},asks=null,sent='',rdy=new Set();
 const hum=i=>i===0||!!(net&&net.role==='host'&&net.seats.some(s=>s.seat===i&&!s.away)),guest=()=>net?.role==='guest';
 let G=null,sel=null,rii=false,ask=null,timer=0,say=null,dl=null,sheet='',live=false;
@@ -931,6 +948,7 @@ function menu(){
   <div class="end"><button data-c="${on?'home':'back'}">${on?'トップへ戻る':'戻る'}</button><button data-c="rule">ルール</button>${on?'<button data-c="yaku">役の一覧</button><button data-c="rec">成績</button><button data-c="set">設定</button>':''}<button ${on?'':'class="go"'} data-c="new">${on?'今の対局をやめて始める':'対局を始める'}</button></div>`);
 }
 function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
+  <div class="row"><b>アプリ更新</b><button data-c="update">最新の版にする</button><span>今の版：${VER}</span></div><p id="upMsg" role="status"></p>
   <div class="end"><button class="go" data-c="back">閉じる</button></div>`)}
 const fresh=()=>{G=newGame({len:S.len,lv:S.lv,ura:S.ura});live=true;ask=null;asks=null;reps={};rdy.clear();sel=null;rii=false;say=null;dl=0};
 function rule(){open('rule',`<h2>ルール</h2><h3>鳴いたときの決まり</h3><ul><li><b>喰いタンなし。</b>断么九は鳴いていない手だけで認めます。</li><li><b>後付けなし。</b>最初に鳴く組で役が決まっていること。役牌のポン、役牌の暗刻を持っての鳴き、または混一色・対々和・三色など、その組が役の一部になる手に限ります。</li><li><b>片あがりなし。</b>鳴いた手は、待ち牌のどれでも役が付いていなければあがれません。</li><li><b>喰い替えなし。</b>鳴いた牌と同じ役目の牌は、すぐには切れません。</li></ul>
@@ -987,6 +1005,7 @@ $('box').onclick=e=>{
   const here={menu,more,res:showRes,lob:lobby}[sheet]||null;
   switch(d.c){
     case'close':return close();
+    case'update':return update(b);
     case'online':return online();case'mk':return mkRoom(b);case'jn':return jnRoom(b);case'lob':return toLobby();case'go':return goRoom();
     case'leave':return leave();case'share':return share(b);
     case'back':return back();

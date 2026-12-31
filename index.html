@@ -120,7 +120,7 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 .yk{border-bottom:1px solid #d9c7a2;padding:10px 0 0}.yk b{font-size:1.25em}.yk small{font-size:.95em;float:right;padding-top:3px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}.kp b{display:block;font:800 30px/1.2 var(--fh)}
 .br{display:grid;grid-template-columns:3em 1fr 7.5em;gap:8px;align-items:center;margin:5px 0}.br u{display:block;height:20px;background:#12624a;border-radius:3px;min-width:2px}
-#box li{margin-bottom:6px}#box ul{padding-left:1.3em;margin:6px 0}
+#box li button{min-height:44px!important;margin-left:10px}#box li{margin-bottom:6px}#box ul{padding-left:1.3em;margin:6px 0}
 #box input{font:700 24px/1.2 var(--fb);padding:10px 12px;border:2px solid #b89a63;border-radius:8px;background:#fff;color:#2b1a10;width:100%;max-width:280px;-webkit-user-select:text;user-select:text}
 #box label{display:block;font-weight:700;margin:10px 0 4px}.code{font:800 64px/1.1 var(--fh);color:#a8231a;letter-spacing:.06em;margin:4px 0 10px}
 #box a{color:#12624a;font-weight:700}#box ol{padding-left:1.3em}.nm .aw{background:#4b6fa8}
@@ -647,7 +647,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2026-12-31 7';
+const VER='2026-12-31 8';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -1013,6 +1013,7 @@ const back=()=>{const f=ret;ret=null;f?f():home||live?close():net?lobby():G&&G.p
 $('box').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.s){S[d.s]=JSON.parse(d.v);store.set('mj-set',S);$('box').querySelectorAll(`[data-s=${d.s}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(d.s==='mp')draw_();if(d.s==='font')setFont();return}
+  if(d.k)return kick(d.k);
   if(d.j){$('y'+d.j).scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.f){recF=+d.f;return rec()}
   const here={menu,more,res:showRes,lob:lobby}[sheet]||null;
@@ -1039,7 +1040,7 @@ $('stage').onclick=e=>{if(dl!==null&&!e.target.closest('button')){dl=null;click(
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!['res','fin','lob'].includes(sheet)&&(live||home))close()});
 
 // ---- 人との対戦（Firebase Realtime Database） ----
-// /mahjong/<部屋>/ h:親の合図 u/<端末>:参加者の名前・合図・操作 d/<端末>:その人から見た卓
+// /mahjong/<部屋>/ o:部屋を作った端末 h:親の合図 u/<端末>:参加者の名前・合図・操作 d/<端末>:その人から見た卓
 // 部屋を作った端末がすべてを進め、参加者には自分に見える牌だけを送る
 const FB_URL='https://aslsk-sync-default-rtdb.asia-southeast1.firebasedatabase.app',FB_KEY='AIzaSyBKatLIAv3gF6C8VkQuZ92LyzxEFbGGjRY'; // 公開してよい値
 const FB_ID='https://identitytoolkit.googleapis.com/v1/accounts:signUp',FB_TK='https://securetoken.googleapis.com/v1/token',GH='https://mk70dog.github.io/MJ/';
@@ -1055,7 +1056,7 @@ function fbAuth(){
     }finally{FB.p=null}
   })();
 }
-const room=(c,p)=>FB_URL+'/mahjong/mahjong-room-no-'+c+p+'.json?auth=';
+const room=(c,p)=>FB_URL+'/mahjong/mahjong-room-number-'+c+p+'.json?auth=';
 async function fbReq(m,p,body,c=net.code){
   for(let n=0;;n++){
     const t=await fbAuth(),q=await fetch(room(c,p)+encodeURIComponent(t),{method:m,cache:'no-store',body:body===undefined?undefined:JSON.stringify(body)});
@@ -1082,7 +1083,7 @@ function listen(p,cb){
   L.close=()=>{L.on=false;L.es?.close()};L.open();return L;
 }
 const cid=()=>{let c=store.get('mj-cid');if(!c){c=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join('');store.set('mj-cid',c)}return c};
-const keep=()=>store.set('mj-net',net&&{role:net.role,code:net.code,cid:net.cid,name:net.name,st:net.st,seats:net.seats?.map(({cid,name,seat})=>({cid,name,seat}))});
+const keep=()=>store.set('mj-net',net&&{role:net.role,code:net.code,cid:net.cid,name:net.name,st:net.st,o:net.o,ban:net.ban,known:net.known,seats:net.seats?.map(({cid,name,seat})=>({cid,name,seat}))});
 const clean=n=>String(n??'').trim().slice(0,6)||'ゲスト';
 function bad(m){if(net&&net.err!==m){net.err=m;if(G)draw_()}}
 function netStart(){
@@ -1111,12 +1112,19 @@ function onU(u){
     const x=u[c];let s=net.seats.find(z=>z.cid===c);
     if(!x||typeof x!=='object')continue;
     if(x.x){if(s){net.seats=net.seats.filter(z=>z!==s);ch=true}continue}
+    if(!s&&(net.ban??=[]).includes(c))continue;
+    if(!s&&x.n&&net.st==='play'&&!(net.known??=[]).includes(c)){const z=net.sent[c]??={};if(!z.m){z.m='w';fbReq('PATCH','/d',{[c+'/m']:JSON.stringify({st:'wait',names:[net.name]})}).catch(()=>{z.m=''})}continue}
     if(!s&&x.n&&net.seats.length<3){s={cid:c,name:clean(x.n),seat:[2,1,3].find(n=>!net.seats.some(z=>z.seat===n)),seen:Date.now(),b:x.b};net.seats.push(s);ch=true}
     if(!s)continue;
     if(x.b!==s.b){s.b=x.b;s.seen=Date.now();if(s.away){s.away=false;ch=true}}
     if(x.a!==s.a){s.a=x.a;try{const m=JSON.parse(x.a);if(m&&m.a&&live&&m.s===sig(G))remote(s.seat,m.a)}catch{}}
   }
   if(ch){keep();pushD();if(sheet==='lob')lobby();wake()}
+}
+function kick(c){
+  const x=net.seats.find(z=>z.cid===c);if(!x)return;
+  net.seats=net.seats.filter(z=>z!==x);(net.ban??=[]).push(c);delete net.sent[c];
+  net.q={...net.q,[c+'/m']:JSON.stringify({st:'out',names:[]}),[c+'/g']:null};flush(net);keep();pushD();lobby();
 }
 function remote(i,a){
   if(a.t==='next'){if(G.phase==='end'){rdy.add(i);if(rdy.has(0))goNext()}}
@@ -1146,7 +1154,7 @@ function onD(d){
   if(!d||!d.m){if(net.got)leave('部屋が閉じられました。');return}
   if(d.b!==net.hbv||!net.got){net.hbv=d.b;net.hb=Date.now()}
   net.got=true;
-  if(d.m!==net.m){net.m=d.m;const m=JSON.parse(d.m);net.st=m.st;net.names=m.names;if(m.st==='lobby'&&sheet!=='fin'){live=false;lobby()}}
+  if(d.m!==net.m){net.m=d.m;const m=JSON.parse(d.m);if(m.st==='out')return leave('部屋を作った人が、あなたを部屋から外しました。');net.st=m.st;net.names=m.names;if((m.st==='lobby'||m.st==='wait')&&sheet!=='fin'){live=false;lobby()}}
   if(d.g!==net.g){net.g=d.g;net.hb=Date.now();if(d.g)setView(fromView(JSON.parse(d.g)))}
 }
 function setView(v){
@@ -1185,8 +1193,8 @@ function online(msg='',code=''){
   if(window.claude)return open('on',`<h2>人と対戦する</h2><p>この画面からは外部と通信できないため、対戦は GitHub 版で遊びます。下のアドレスを、対戦する人それぞれの端末で開いてください。</p><p><a href="${GH}">${GH}</a></p><div class="end"><button class="go" data-c="back">戻る</button></div>`);
   open('on',`<h2>人と対戦する</h2><p>2人から4人で打てます。足りない席はCPUが入ります。</p>${msg?`<p class="w">${esc(msg)}</p>`:''}
   <label for="nmIn">あなたの名前（6文字まで）</label><input id="nmIn" maxlength="6" autocomplete="off" value="${esc(S.name||'')}">
-  <h3>部屋を作る</h3><p>8けたの番号が出ます。相手に伝えてください。</p><button class="go" data-c="mk">部屋を作る</button>
-  <h3>相手の部屋に入る</h3><label for="cdIn">部屋の番号（8けた）</label><div class="row"><input id="cdIn" inputmode="numeric" maxlength="9" autocomplete="off" value="${esc(code)}"><button class="go" data-c="jn">入る</button></div>
+  <h3>部屋を作る</h3><p>3けたの番号が出ます。相手に伝えてください。</p><button class="go" data-c="mk">部屋を作る</button>
+  <h3>相手の部屋に入る</h3><label for="cdIn">部屋の番号（3けた）</label><div class="row"><input id="cdIn" inputmode="numeric" maxlength="3" autocomplete="off" value="${esc(code)}"><button class="go" data-c="jn">入る</button></div>
   <div class="end"><button data-c="back">戻る</button></div>`);
 }
 const myName=()=>{const n=$('nmIn').value.trim().slice(0,6);S.name=n;store.set('mj-set',S);return n||'ゲスト'};
@@ -1194,41 +1202,43 @@ const why=e=>e instanceof TypeError?'インターネットにつながりませ�
 async function mkRoom(b){
   const name=myName();b.disabled=true;b.textContent='作っています…';
   try{
-    const code=String(10000000+crypto.getRandomValues(new Uint32Array(1))[0]%90000000);
-    await fbReq('PUT','',{h:{'.sv':'timestamp'}},code);
-    clearTimeout(timer);timer=0;live=false;net={role:'host',code,cid:cid(),name,st:'lobby',seats:[]};setHome(false);netStart();lobby();
+    let code='';
+    for(let n=0;n<30&&!code;n++){const c=String(100+crypto.getRandomValues(new Uint32Array(1))[0]%900),h=await fbReq('GET','/h',undefined,c);if(!h||Date.now()-h>72e5)code=c}   // 使用中（2時間以内に合図あり）は避ける
+    if(!code)throw new Error('空いている番号が見つかりませんでした。');
+    await fbReq('PUT','',{h:{'.sv':'timestamp'},o:cid()},code);
+    clearTimeout(timer);timer=0;live=false;net={role:'host',code,cid:cid(),o:cid(),name,st:'lobby',seats:[],ban:[],known:[]};setHome(false);netStart();lobby();
   }catch(e){net=null;online('部屋を作れませんでした。'+why(e))}
 }
 async function jnRoom(b){
   const name=myName(),code=$('cdIn').value.normalize('NFKC').replace(/\D/g,'');
-  if(code.length!==8)return online('部屋の番号は8けたです。',code);
+  if(code.length!==3)return online('部屋の番号は3けたです。',code);
   b.disabled=true;b.textContent='入っています…';
   try{
     const c=cid(),h=await fbReq('GET','/h',undefined,code);if(!h)throw new Error('その番号の部屋はありません。番号を確かめてください。');
     const t=await fbReq('PUT','/u/'+c+'/t',{'.sv':'timestamp'},code);if(t-h>120000)throw new Error('部屋を作った人の画面が閉じているようです。開いてもらってから、もう一度入ってください。');
     await fbReq('PATCH','/u/'+c,{x:null,n:name,b:1},code);
-    clearTimeout(timer);timer=0;live=false;sent='';net={role:'guest',code,cid:c,name,st:'lobby',hb:Date.now()};setHome(false);netStart();lobby();
+    const o=await fbReq('GET','/o',undefined,code);
+    clearTimeout(timer);timer=0;live=false;sent='';net={role:'guest',code,cid:c,o,name,st:'lobby',hb:Date.now()};setHome(false);netStart();lobby();
   }catch(e){net=null;online(why(e),code)}
 }
-const c44=c=>c.slice(0,4)+' '+c.slice(4);
 function lobby(){
   const h=net.role==='host',ns=h?[net.name,...net.seats.map(s=>s.name)]:net.names||[];
-  const list=`<h3>いる人（${ns.length}人）</h3><ul>${ns.map((n,i)=>`<li>${esc(n)}${i?'':'（部屋を作った人）'}</li>`).join('')}</ul>`;
-  open('lob',h?`<h2>部屋の番号</h2><div class="code">${c44(net.code)}</div><p>相手の端末で「人と対戦する」を開き、この番号を入れてもらってください。</p><button data-c="share">招待のアドレスを送る</button>${list}
+  const list=`<h3>いる人（${ns.length}人）</h3><ul>${ns.map((n,i)=>`<li>${esc(n)}${i?h?` <button data-k="${esc(net.seats[i-1].cid)}">外す</button>`:'':'（部屋を作った人）'}</li>`).join('')}</ul>`;
+  open('lob',h?`<h2>部屋の番号</h2><div class="code">${net.code}</div><p>相手の端末で「人と対戦する」を開き、この番号を入れてもらってください。</p><button data-c="share">招待のアドレスを送る</button>${list}
     ${opt('len','長さ',[[4,'東風戦'],[8,'半荘']])}${opt('lv','CPUの強さ',[[0,'やさしい'],[1,'ふつう']])}${opt('ura','一発・裏ドラ',[[true,'あり'],[false,'なし']])}
     <div class="end"><button data-c="leave">部屋を閉じる</button><button class="go" data-c="go">${ns.length>1?'この人数で始める':'CPUだけで始める'}</button></div>`
-  :`<h2>部屋に入りました</h2><p>番号 ${c44(net.code)}</p>${net.got?list+'<p>部屋を作った人が始めるのを待っています。</p>':'<p>部屋を作った人の返事を待っています。</p>'}<div class="end"><button data-c="leave">部屋を出る</button></div>`);
+  :`<h2>部屋に入りました</h2><p>番号 ${net.code}</p>${net.got?list+'<p>'+(net.st==='wait'?'いま対局中です。終わるまで、このままお待ちください。':'部屋を作った人が始めるのを待っています。')+'</p>':'<p>部屋を作った人の返事を待っています。</p>'}<div class="end"><button data-c="leave">部屋を出る</button></div>`);
 }
-function toLobby(){if(!guest()){net.st='lobby';keep();pushD()}else if(net.st==='play'&&live){sheet='';$('sheet').hidden=true;return grun()}lobby()}
-function goRoom(){net.st='play';fresh();keep();close()}
+function toLobby(){if(!guest()){net.st='lobby';keep();pushD();onU(net.L.tree)}else if(net.st==='play'&&live){sheet='';$('sheet').hidden=true;return grun()}lobby()}
+function goRoom(){net.st='play';net.known=[...new Set([...(net.known||[]),...net.seats.map(x=>x.cid)])];fresh();keep();close()}
 function netMenu(){
   if(!live)return lobby();
-  open('menu',`<h2>対戦中</h2><p class="now"><span>部屋の番号 ${c44(net.code)}</span><span>あなた ${G.P[0].score.toLocaleString()}点</span></p>${fuda('close','対局に戻る')}<p>${guest()?'部屋を出ると、あなたの席はCPUが打ちます。同じ番号で、また入れます。':'部屋を閉じると、全員の対局が終わります。'}</p>
+  open('menu',`<h2>対戦中</h2><p class="now"><span>部屋の番号 ${net.code}</span><span>あなた ${G.P[0].score.toLocaleString()}点</span></p>${fuda('close','対局に戻る')}<p>${guest()?'部屋を出ると、あなたの席はCPUが打ちます。同じ番号で、また入れます。':'部屋を閉じると、全員の対局が終わります。'}</p>
   <div class="end"><button data-c="leave">${guest()?'部屋を出る':'部屋を閉じる'}</button></div>`);
 }
 async function share(b){
   const u=GH+'#r'+net.code;
-  try{if(navigator.share)await navigator.share({title:'昔ながらの麻雀',text:'麻雀の部屋 '+c44(net.code),url:u});else{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}}catch(e){if(e.name!=='AbortError')b.textContent=u}
+  try{if(navigator.share)await navigator.share({title:'昔ながらの麻雀',text:'麻雀の部屋 '+net.code,url:u});else{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}}catch(e){if(e.name!=='AbortError')b.textContent=u}
 }
 function leave(msg){
   const me=net;if(!me)return;me.L.close();clearInterval(me.iv);
@@ -1238,6 +1248,8 @@ function leave(msg){
 }
 // 開き直したとき、前の部屋に戻る
 function rejoin(n){
+  if(n.code.length!==3){store.set('mj-net',null);store.set('mj-on',null);return start()}
+  fbReq('GET','/o',undefined,n.code).then(o=>{if(net&&net.code===n.code&&net.o!==o)leave('前の部屋は、もう閉じられています。')}).catch(()=>{});
   net={...n,seats:n.seats?.map(s=>({...s,seen:Date.now()})),hb:Date.now()};
   if(net.role==='host'){const g=store.get('mj-on');if(net.st==='play'&&g){G=g;live=true}else{net.st='lobby';G=newGame({len:4,lv:1,ura:true})}}
   else G=newGame({len:4,lv:1,ura:true});
@@ -1251,7 +1263,7 @@ function start(d){
   if(g&&g.P&&g.wall?.length===136&&g.phase&&g.phase!=='over'){G=g;live=true;
     try{draw_();setHome(true)}catch{store.set('mj-game',null);live=false}}
   if(!live){G=newGame({len:4,lv:1,ura:true});draw_();setHome(true)}
-  const h=/^#r(\d{8})$/.exec(location.hash);if(h&&!window.claude){history.replaceState(null,'',location.pathname);online('',h[1])}
+  const h=/^#r(\d{3})$/.exec(location.hash);if(h&&!window.claude){history.replaceState(null,'',location.pathname);online('',h[1])}
 }
 window.claude?.hot?.snapshot?.(()=>({G:live&&!net?G:null}));
 if(window.claude?.hot?.ready)claude.hot.ready(start);else start(window.claude?.hot?.data);

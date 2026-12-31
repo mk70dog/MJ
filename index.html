@@ -89,12 +89,12 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603b3,transparent 22%),linear-gradient(80deg,#0d060399,transparent 30%)}
 #top h1{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-17%);width:min(74vw,104vh);margin:0;filter:drop-shadow(0 12px 10px #000b)}#top h1 img{position:static;display:block;height:auto}
 #tb{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(270px,27vw);display:grid;gap:13px}
-#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;min-height:70px;padding:6px 8px 8px;border-radius:7px;background:url(fuda-wood.webp) center/100% 100%;color:#2b160a;text-shadow:0 1px 0 #f3d6a266;filter:drop-shadow(-3px 7px 6px #000a)}
-#tb button.go{background-image:url(fuda-red.webp);color:#f8e6c0;text-shadow:0 -1px 1px #3a0a05}
+#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;min-height:70px;padding:5px 8px 7px;border-radius:5px;background:url(fuda-wood.webp) center/100% 100%;color:#28130a;text-shadow:0 1px 0 #f0d6a880,0 0 1px #28130a80;filter:drop-shadow(-3px 7px 6px #000a)}
+#tb button.go{background-image:url(fuda-red.webp);color:#f6e7c8;text-shadow:0 -1px 1px #2c0603,0 1px 0 #d0604440}
 #tb button:active{transform:translateY(2px)}
 #tb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#tb div button{font-size:20px;min-height:54px;padding:4px;background-image:url(fuda-dark.webp);color:#f0dcb0;text-shadow:0 -1px 1px #1a0c05}
 @media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(97vw,78vh);transform:translate(-50%,-3%)}
-#tb{left:0;right:0;margin:auto;width:min(560px,100% - 28px);bottom:calc(16px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;gap:11px}#tb .wide,#tb div{grid-column:1/3}#tb button{min-height:62px;font-size:clamp(19px,3.2vw,26px)}#tb div button{min-height:50px;font-size:19px}}
+#tb{left:0;right:0;margin:auto;width:min(560px,100% - 28px);bottom:calc(16px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;gap:11px}#tb .wide,#tb div{grid-column:1/3}#tb button{min-height:62px;font-size:clamp(19px,3.2vw,26px)}#tb div button{min-height:50px;font-size:19px;background-image:url(fuda-long.webp)}}
 </style>
 <div id="top"><img class="bg" src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1><img src="title-logo.webp" width="1900" height="551" alt="昔ながらの麻雀"></h1><nav id="tb"></nav></div>
 <style>
@@ -615,7 +615,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2026-12-31 2';
+const VER='2026-12-31 3';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -625,7 +625,7 @@ async function update(b){
     const v=/const VER='([^']+)'/.exec(await q.text())?.[1];if(!v)throw 0;
     if(v===VER){say('最新の版です。');b.disabled=false;return}
     say('新しい版（'+v+'）に入れ替えています…');save();
-    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
+    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp','fuda-long.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
     location.replace(u+'?v='+encodeURIComponent(v));
   }catch{say('確かめられませんでした。インターネットにつながっているか見て、もう一度押してください。');b.disabled=false}
 }

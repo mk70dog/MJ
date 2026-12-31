@@ -137,7 +137,7 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #box button:active{transform:translateY(2px)}#box button:disabled{opacity:.6}
 #box .row{margin:0;padding:9px 0;border-bottom:1px dotted #b99c68}#box .row>b{font:800 1.08em/1.3 var(--fh);width:7.6em}
 #box .row button[aria-pressed]{background:#fffaf0a6;border:2px solid #b99c68;color:#5d4330;filter:none;min-height:52px;padding:4px 16px}
-#box .row button[aria-pressed=true]{background:url(fuda-long.webp) center/100% 100%;border-color:transparent;color:#fbeecb;text-shadow:0 -1px 1px #1a0c05;filter:drop-shadow(0 3px 3px #3a201288)}
+#box .row button[aria-pressed=true]{background:url(fuda-long.webp) center/100% 100% border-box;border-color:transparent;color:#fbeecb;text-shadow:0 -1px 1px #1a0c05;filter:drop-shadow(0 3px 3px #3a201288)}
 #box .end{background:#eadcbaf2;border-top:1px solid #cdb586;padding:14px 24px 16px;margin:16px -24px -20px;bottom:-20px}
 #box table td,#box table th{border-color:#cdb586}
 .fuda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
@@ -647,7 +647,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2026-12-31 6';
+const VER='2026-12-31 7';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -1185,7 +1185,7 @@ function online(msg='',code=''){
   if(window.claude)return open('on',`<h2>人と対戦する</h2><p>この画面からは外部と通信できないため、対戦は GitHub 版で遊びます。下のアドレスを、対戦する人それぞれの端末で開いてください。</p><p><a href="${GH}">${GH}</a></p><div class="end"><button class="go" data-c="back">戻る</button></div>`);
   open('on',`<h2>人と対戦する</h2><p>2人から4人で打てます。足りない席はCPUが入ります。</p>${msg?`<p class="w">${esc(msg)}</p>`:''}
   <label for="nmIn">あなたの名前（6文字まで）</label><input id="nmIn" maxlength="6" autocomplete="off" value="${esc(S.name||'')}">
-  <h3>部屋を作る</h3><p>4けたずつの番号が出ます。相手に伝えてください。</p><button class="go" data-c="mk">部屋を作る</button>
+  <h3>部屋を作る</h3><p>8けたの番号が出ます。相手に伝えてください。</p><button class="go" data-c="mk">部屋を作る</button>
   <h3>相手の部屋に入る</h3><label for="cdIn">部屋の番号（8けた）</label><div class="row"><input id="cdIn" inputmode="numeric" maxlength="9" autocomplete="off" value="${esc(code)}"><button class="go" data-c="jn">入る</button></div>
   <div class="end"><button data-c="back">戻る</button></div>`);
 }

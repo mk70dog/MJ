@@ -593,11 +593,12 @@ $('defs').innerHTML=Array.from({length:34},(_,k)=>`<symbol id="k${k}" viewBox="0
 const T=(k,c='')=>`<svg class="t ${c}" viewBox="0 0 60 82" aria-hidden="true"><use href="#k${k}"/></svg>`;
 // ---- 音 ----
 let ac=null;
-function click(v=.25){
+// 捨てる音は高めの「タン」、ツモの音は低めの「コト」
+function click(v=.25,hz=2300){
   if(!S.snd||!ac)return;
   const n=ac.createBufferSource(),b=ac.createBuffer(1,1800,ac.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<1800;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/170);
-  const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=2300;f.Q.value=1.6;g.gain.value=v*2.5;
+  const f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=hz;f.Q.value=1.6;g.gain.value=v*2.5;
   n.buffer=b;n.connect(f).connect(g).connect(ac.destination);n.start();
 }
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}},true);
@@ -778,7 +779,7 @@ function run(extra=0){
   if(!live||sheet){if(G)draw_();return}
   if(dl!==null){draw_();timer=-1;later(()=>{if(dl<16){dl++;click()}else dl=null;run()},dl===16?420:150);return}
   const ph=G.phase;
-  if(ph==='draw'){draw_();later(()=>{draw(G);run()},G.turn?160+extra:260+extra)}
+  if(ph==='draw'){draw_();later(()=>{draw(G);if(G.phase==='act')click(G.turn?.22:.4,950);run()},G.turn?160+extra:260+extra)}
   else if(ph==='act'){
     if(G.turn){draw_();later(()=>{const s=cpuAct(G);click();run(shout(s&&[(G.res&&G.res.t==='win')?G.res.i:G.turnSay??(G.phase==='react'||G.phase==='chankan'?G.last.p:G.turn),s]))},430+extra)}
     else{

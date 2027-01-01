@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>昔ながらの麻雀</title>
-<meta name="claude:search" content="ひとりで遊ぶ4人打ちの麻雀ゲーム。CPU3人を相手に東風戦か半荘を打つ。赤ドラなし・喰いタンなし・後付けなしの昔ながらのルール。おすすめの捨て牌や待ち牌を教える初心者向けの手助け、役の一覧、対局成績の記録つき。彫りのある牌と布地の卓に、本物のようにやまと捨て牌が並び、手牌と文字を大きく表示し、年配の人にも見やすい緑の雀卓。最初の画面は、雪の夜のこたつと眠る茶トラ猫の模型ジオラマ。リーチ麻雀、riichi mahjong。">
+<title>リーチ荘</title>
+<meta name="claude:search" content="リーチ荘（旧名・昔ながらの麻雀）。ひとりでも、2〜4人の対戦でも遊べる4人打ちの麻雀ゲーム。CPU3人を相手に東風戦か半荘を打つ。赤ドラなし・喰いタンなし・後付けなしの昔ながらのルール。おすすめの捨て牌や待ち牌を教える初心者向けの手助け、役の一覧、対局成績の記録つき。彫りのある牌と布地の卓に、本物のようにやまと捨て牌が並び、手牌と文字を大きく表示し、年配の人にも見やすい緑の雀卓。最初の画面は、雪の夜のこたつと眠る茶トラ猫の模型ジオラマ。リーチ麻雀、riichi mahjong。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@700&family=Shippori+Mincho:wght@700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -101,7 +101,7 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #top{position:fixed;inset:0;z-index:4;background:#1b0f09;overflow:hidden}#top[hidden]{display:none}
 #top img{width:100%}#top img.bg{position:absolute;inset:0;height:100%;object-fit:cover;object-position:46% 100%}
 #top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603b3,transparent 22%),linear-gradient(80deg,#0d060399,transparent 30%)}
-#top h1{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-17%);width:min(74vw,104vh);margin:0;filter:drop-shadow(0 12px 10px #000b)}#top h1 img{position:static;display:block;height:auto}
+#top h1{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-22%);width:min(56vw,80vh);margin:0;filter:drop-shadow(0 12px 10px #000b)}#top h1 img{position:static;display:block;height:auto}
 /* 小引き出し。引き出し1つがボタン1つ、文字は名札の紙の上 */
 #tb{position:absolute;z-index:2;left:calc(1.2vw + env(safe-area-inset-left,0px));bottom:calc(.6vh + env(safe-area-inset-bottom,0px));--cw:min(25.5vw,54vh);width:var(--cw);aspect-ratio:860/991;background:url(hikidashi.webp) 0 0/100% 100%}
 #tb button{position:absolute;padding:0;min-height:0;border-radius:3px;background:none;color:#2b170b;transition:transform .12s}
@@ -114,11 +114,11 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #tb [data-h=yaku]{left:9.45%;top:66.94%;width:25.46%;height:19.41%;--bs:392.7% 515.1%;--bp:12.68% 83.06%}#tb [data-h=yaku] span{left:17.9%;top:19.1%;width:62.7%;height:33.2%}
 #tb [data-h=rec]{left:37.42%;top:66.94%;width:25.24%;height:19.41%;--bs:396.2% 515.1%;--bp:50.05% 83.06%}#tb [data-h=rec] span{left:18.1%;top:19.1%;width:63.3%;height:33.2%}
 #tb [data-h=set]{left:65.01%;top:66.94%;width:25.46%;height:19.41%;--bs:392.7% 515.1%;--bp:87.22% 83.06%}#tb [data-h=set] span{left:19.4%;top:19.1%;width:63.0%;height:33.2%}
-@media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(97vw,78vh);transform:translate(-50%,-3%)}
+@media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(88vw,60vh);transform:translate(-50%,-8%)}
 #tb{--cw:min(42vw,40vh)}}
 @media(orientation:portrait) and (max-width:600px){#tb{--cw:min(64vw,44vh)}}
 </style>
-<div id="top"><img class="bg" src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1><img src="title-logo.webp" width="1900" height="551" alt="昔ながらの麻雀"></h1><nav id="tb"></nav></div>
+<div id="top"><img class="bg" src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1><img src="title-logo.webp" width="1500" height="613" alt="リーチ荘"></h1><nav id="tb"></nav></div>
 <style>
 #sheet{position:fixed;inset:0;background:#160a06b0;display:grid;place-items:center;padding:14px;z-index:5}#sheet[hidden]{display:none}
 #box{background:var(--ivory);color:#2b1a10;border-radius:14px;width:min(860px,100%);max-height:100%;overflow-y:auto;padding:22px;box-shadow:0 14px 40px #000a}
@@ -660,7 +660,7 @@ const NM=['あなた','下家','対面','上家'],KJ='一二三四五六七八�
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const N=i=>i&&G.names?.[i]?esc(G.names[i]):NM[i];
 const nameK=k=>k<27?KJ[k%9]+'萬筒索'[k/9|0]:HN[k-27];
-const S={help:true,snd:true,spd:0,nocall:false,mp:1,dice:true,font:'fude',ji:'washi',nuno:'midori',len:4,lv:1,ura:true,...store.get('mj-set')};
+const S={help:true,snd:true,spd:0,nocall:false,mp:1,dice:true,font:'fude',ji:'kon',nuno:'midori',len:4,lv:1,ura:true,...store.get('mj-set')};if(!['kon','hai','midori'].includes(S.ji))S.ji='kon';
 let home=true;
 // トップページ。対局は止めておき「続きから」で再開する
 function setHome(v){
@@ -674,7 +674,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 8';
+const VER='2027-01-01 9';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -1108,7 +1108,7 @@ function menu(){
   ${opt('len','長さ',[[4,'東風戦'],[8,'半荘']])}${opt('lv','CPUの強さ',[[0,'やさしい'],[1,'ふつう']])}${opt('ura','一発・裏ドラ',[[true,'あり'],[false,'なし']])}${opt('help','手助け',[[true,'あり'],[false,'なし']])}
   <div class="end"><button data-c="back">戻る</button><button data-c="rule">ルール</button><button class="go" data-c="new">対局を始める</button></div>`);
 }
-function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('ji','画面の地',[['washi','和紙'],['kuro','黒'],['kon','濃紺'],['hai','グレー'],['midori','緑']])}${opt('nuno','卓の布',[['midori','緑'],['kuro','黒'],['kon','濃紺'],['hai','グレー']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
+function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('ji','画面の地',[['kon','濃紺'],['hai','グレー'],['midori','緑']])}${opt('nuno','卓の布',[['midori','緑'],['kuro','黒'],['kon','濃紺'],['hai','グレー']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
   <div class="row"><b>アプリ更新</b><button data-c="update">最新の版にする</button><span>今の版：${VER}</span></div><p id="upMsg" role="status"></p>
   <div class="end"><button class="go" data-c="back">閉じる</button></div>`)}
 const fresh=()=>{G=newGame({len:S.len,lv:S.lv,ura:S.ura});live=true;ask=null;asks=null;reps={};rdy.clear();sel=null;rii=false;say=null;handStart()};
@@ -1388,7 +1388,7 @@ function netMenu(){
 }
 async function share(b){
   const u=GH+'#r'+net.code;
-  try{if(navigator.share)await navigator.share({title:'昔ながらの麻雀',text:'麻雀の部屋 '+net.code,url:u});else{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}}catch(e){if(e.name!=='AbortError')b.textContent=u}
+  try{if(navigator.share)await navigator.share({title:'リーチ荘',text:'麻雀の部屋 '+net.code,url:u});else{await navigator.clipboard.writeText(u);b.textContent='コピーしました'}}catch(e){if(e.name!=='AbortError')b.textContent=u}
 }
 function leave(msg){
   const me=net;if(!me)return;me.L.close();clearInterval(me.iv);

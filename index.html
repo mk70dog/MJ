@@ -83,9 +83,9 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #dice{position:absolute;inset:0;overflow:hidden;contain:strict;z-index:60;pointer-events:none;--c:clamp(62px,9.5vw,100px)}#dice[hidden]{display:none}
 #dice .sc{position:absolute;inset:0;z-index:1}
 .die,.dsh{position:absolute;left:50%;top:50%;width:var(--k);height:var(--k);margin:calc(var(--k)/-2);will-change:transform}
-.die{transform-style:preserve-3d}.die canvas,.die i{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.die i{background:#cdbd90}
+.die{transform-style:preserve-3d;-webkit-transform-style:preserve-3d}.die i{position:absolute;inset:0;display:block;background:#d8c9a0 url(dice.webp) 0 0/600% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.die b{position:absolute;inset:0;background:#2b1808}
 .dsh{width:calc(var(--k)*2.5);height:calc(var(--k)*2);margin:calc(var(--k)*-1) calc(var(--k)*-1.25);background:radial-gradient(closest-side,#000a 28%,#0006 55%,#0000)}
-#dice p{position:absolute;left:50%;top:calc(50% + var(--c)*.62);transform:translateX(-50%);white-space:nowrap;margin:0;font:800 clamp(20px,3vw,32px)/1.35 var(--fh);color:#fff3d2;text-align:center;background:#1c0f08e0;border:2px solid #7a4a28;border-radius:8px;padding:8px 24px;box-shadow:0 6px 16px #0008;min-width:min(420px,84vw)}#dice p b{color:#ffe27a;font-size:1.25em}
+#dice p{position:absolute;left:50%;top:calc(50% + var(--c)*.86);transform:translateX(-50%);white-space:nowrap;margin:0;font:800 clamp(20px,3vw,32px)/1.35 var(--fh);color:#fff3d2;text-align:center;background:#1c0f08e0;border:2px solid #7a4a28;border-radius:8px;padding:8px 24px;box-shadow:0 6px 16px #0008;min-width:min(420px,84vw)}#dice p b{color:#ffe27a;font-size:1.25em}
 </style>
 <div id="app">
 <main id="stage"><div class="pl"><div id="info"></div><p class="p3"></p><div class="melds m3"></div></div>
@@ -657,7 +657,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 4';
+const VER='2027-01-01 5';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -667,7 +667,7 @@ async function update(b){
     const v=/const VER='([^']+)'/.exec(await q.text())?.[1];if(!v)throw 0;
     if(v===VER){say('最新の版です。');b.disabled=false;return}
     say('新しい版（'+v+'）に入れ替えています…');save();
-    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp','fuda-long.webp','tiles.webp','felt.webp','wood.webp','washi.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
+    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp','fuda-long.webp','tiles.webp','felt.webp','wood.webp','washi.webp','dice.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
     location.replace(u+'?v='+encodeURIComponent(v));
   }catch{say('確かめられませんでした。インターネットにつながっているか見て、もう一度押してください。');b.disabled=false}
 }
@@ -892,21 +892,16 @@ const m3=(M,t)=>`matrix3d(${M[0][0].toFixed(4)},${M[1][0].toFixed(4)},${M[2][0].
 let DD=null;
 function diceDom(){
   const sc=document.querySelector('#dice .sc');if(DD)return DD;
-  const mk=(n,dark)=>{const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d'),rr=()=>{g.beginPath();g.moveTo(25,1);g.arcTo(199,1,199,199,24);g.arcTo(199,199,1,199,24);g.arcTo(1,199,1,1,24);g.arcTo(1,1,199,1,24);g.closePath()};
-    if(dark){g.fillStyle='#2b1808';rr();g.fill();return c}
-    const b=g.createRadialGradient(88,80,20,100,100,150);b.addColorStop(0,'#fffcf2');b.addColorStop(.62,'#f5ecd4');b.addColorStop(1,'#d8c89c');g.fillStyle=b;rr();g.fill();
-    for(const[x,y]of PIP[n]){const q=n===1?33:18.5,X=x*2,Y=y*2,h=g.createRadialGradient(X-q*.25,Y-q*.35,q*.1,X,Y,q);
-      h.addColorStop(0,n===1?'#8f1408':'#08080c');h.addColorStop(1,n===1?'#cf2d1b':'#30303a');g.fillStyle='#fffdf6';g.beginPath();g.arc(X,Y+2.5,q,0,7);g.fill();g.fillStyle=h;g.beginPath();g.arc(X,Y,q,0,7);g.fill()}
-    return c};
   const sh=[0,1].map(()=>{const e=document.createElement('div');e.className='dsh';sc.append(e);return e});
   DD=[0,1].map(j=>{
     const e=document.createElement('div');e.className='die';const dk={},all=[];
     for(const n in FC){const css=v=>[v[0],-v[1],v[2]],[N_,U,V]=FC[n].map(css),M=[0,1,2].map(i=>[U[i],V[i],N_[i]]);
-      const i=document.createElement('i'),f=mk(+n),d=mk(0,1);dk[n]=d;e.append(i,f,d);all.push([i,M,N_,.483],[f,M,N_,.5],[d,M,N_,.501])}
+      const f=document.createElement('i'),d=document.createElement('b');f.style.backgroundPosition=(n-1)*20+'% 0';f.append(d);dk[n]=d;e.append(f);all.push([f,M,N_,.5])}
     sc.append(e);return{e,sh:sh[j],dk,all};
   });
   return DD;
 }
+new Image().src='dice.webp';   // 先に読んでおく
 let dSize=0;
 function diceFit(){const c=diceSize();diceDom();if(c===dSize)return;dSize=c;$('dice').style.setProperty('--k',c+'px');for(const d of DD)for(const[e,M,n,k]of d.all)e.style.transform=m3(M,n.map(v=>v*c*k))}
 // 姿勢 {x,y,z,R} → 立方体・影・面の暗さ

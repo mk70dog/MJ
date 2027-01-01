@@ -163,6 +163,10 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 .yk b{font-family:var(--fh)}.yk{border-color:var(--bl)}.yk[id]{scroll-margin-top:60px}#box h3[id]{scroll-margin-top:70px}
 #box .code{font-size:clamp(46px,10vw,72px);color:var(--br)}
 @media(max-width:600px){#box{padding:14px 14px;border-width:16px;border-image-width:34px}#box h2{font-size:27px}#box .hop{margin:0 -14px;padding:8px 14px;top:-14px}#box .end{bottom:-14px;margin:14px -14px -14px;padding:10px 14px 12px}#box .fuda button{gap:5px;padding:2px 0;font-size:17px;white-space:nowrap}.fuda svg{width:28px;height:38px}#box .row>b{width:100%}}
+/* 閉じる・戻るは右上、進むボタンは下。どちらも後ろに帯を置かない */
+#box .end{background:none;border:0;pointer-events:none;padding-top:8px;margin-top:6px}#box .end button,#box .up button{pointer-events:auto;box-shadow:0 .2em .7em #000c}
+#box .up{position:sticky;top:-8px;z-index:5;height:0;display:flex;justify-content:flex-end;align-items:flex-start;pointer-events:none}#box .up+h2{padding-right:128px}#box .up~.hop{padding-right:160px}#box .up.dbl{gap:8px}#box .up.dbl+h2{padding-right:300px}
+@media(max-width:600px){#box .up{top:-6px}#box .up+h2{padding-right:100px;font-size:22px;gap:8px}#box .up+h2 small{font-size:15px}#box .up~.hop{padding-right:112px}}
 /* ヒント：手牌を組ごとに分けて見せる */
 #hand.hk{--h:min(70px,11vh,calc((100vw - 38px - var(--g,5)*16px)/14));gap:16px}
 .hg{position:relative;display:flex}.hg>b{position:absolute;left:-2px;right:-2px;top:-39px;height:25px;font:700 17px/24px var(--fb);text-align:center;white-space:nowrap;border-radius:5px;background:var(--c);color:#1d130a}
@@ -687,7 +691,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 10';
+const VER='2027-01-01 11';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -1155,7 +1159,7 @@ function goNext(){
 
 // ---- 紙（結果・役・成績・設定） ----
 const ICON={menu:33,set:32,yaku:9,rec:27,rule:18,on:30,lob:30,more:13};
-function open(n,h){sheet=n;if(n in ICON)h=h.replace('<h2>','<h2>'+T(ICON[n]));$('box').innerHTML=h;$('sheet').hidden=false;$('box').scrollTop=0;$('box').focus({preventScroll:true})}
+function open(n,h){sheet=n;if(n in ICON)h=h.replace('<h2>','<h2>'+T(ICON[n]));$('box').innerHTML=h;const c=$('box').querySelector('.end [data-c=back],.end [data-c=close]');const e=$('box').querySelector('.end'),m=(n==='res'||n==='fin')&&innerWidth>=600?[...e.children]:c?[c]:[];if(m.length){const u=document.createElement('div');u.className='up'+(m.length>1?' dbl':'');u.append(...m);$('box').prepend(u);if(!e.children.length)e.remove()}$('sheet').hidden=false;$('box').scrollTop=0;$('box').focus({preventScroll:true})}
 function close(){sheet='';$('sheet').hidden=true;$('box').innerHTML='';if(!home)run()}
 const LIM=r=>r.ym?(r.ym>1?r.ym+'倍役満':'役満'):r.b>=8000?'数え役満':r.b>=6000?'三倍満':r.b>=4000?'倍満':r.b>=3000?'跳満':r.b>=2000?'満貫':'';
 const sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString();

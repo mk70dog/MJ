@@ -657,7 +657,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 5';
+const VER='2027-01-01 6';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -947,7 +947,7 @@ function diceMove(kind,j,n0,n1,who,k){
 }
 let spin=0;
 function throwDice(from,to,who,done,kind='toss'){
-  const id=++spin;diceFit();const k=[1.12,1,.62][S.spd],mv=[0,1].map(j=>diceMove(kind,j,from[j],to[j],who,k)),as=[],o={fill:'both',easing:'linear'};
+  const id=++spin;diceFit();const k=[1,1,.62][S.spd],mv=[0,1].map(j=>diceMove(kind,j,from[j],to[j],who,k)),as=[],o={fill:'both',easing:'linear'};
   mv.forEach((m,j)=>{
     const n=Math.max(2,Math.round(m.T/16.67)),F=Array.from({length:n+1},(_,i)=>look(m.at(i===n?m.T+1:m.T*i/n))),d=DD[j],T={...o,duration:m.T};
     as.push(d.e.animate(F.map(x=>({transform:x.t})),T),d.sh.animate(F.map(x=>({transform:x.s,opacity:x.so})),T));
@@ -981,8 +981,7 @@ function rollDice(go){
     if(x.go)return;
     x.go=true;paintDice();drawHand();                       // 転がるあいだは台を描き直さない
     const z=dz,fin=()=>{x.end=true;if(dz===z&&z.k===1&&timer===-1&&!home&&!(sheet&&!net)){z.k=2;rollDice(go)}};
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(fin,60);
-    else throwDice(dz.i?dz.list[dz.i-1].d:[6,1],x.d,x.who,fin);
+    throwDice(dz.i?dz.list[dz.i-1].d:[6,1],x.d,x.who,fin);
   }
   else{draw_();later(()=>{dz.i++;dz.k=0;if(dz.i>=dz.list.length)dz=null;go()},x.hide?1000:900)}
 }

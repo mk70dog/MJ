@@ -20,7 +20,7 @@ svg.t{display:block;flex:none;border-radius:9%/6.6%;background:#f5eedb url(tiles
 </style></head><body>
 <style>
 #app{height:100%;display:flex;flex-direction:column}
-#stage{flex:1 1 0;isolation:isolate;position:relative;--w:40px;padding:9px 13px!important;--p:calc(var(--w)*.45);--d:calc(var(--w)*.6);--r:calc(var(--w)*6.45 + 15px);--l:calc(var(--w)*1.44);padding:5px 8px;display:grid;gap:4px 5px;overflow:hidden;background:radial-gradient(ellipse 75% 85% at 50% 42%,#ffe0a033,#ffe0a010 45%,transparent 65%),radial-gradient(ellipse 80% 90% at 50% 45%,transparent 40%,#02120c99),url(felt.webp) 0 0/300px;box-shadow:inset 0 0 0 6px #3a2012,inset 0 0 0 7px #7a4a28,inset 0 6px 16px 6px #000a;justify-content:center;align-content:center;align-items:center;
+#stage{flex:1 1 0;isolation:isolate;position:relative;--w:40px;padding:9px 13px!important;--p:calc(var(--w)*.45);--d:calc(var(--w)*.6);--r:calc(var(--w)*6.45 + 15px);--l:calc(var(--w)*1.44);padding:5px 8px;display:grid;gap:4px 5px;overflow:hidden;background:radial-gradient(ellipse 75% 85% at 50% 42%,#ffe0a033,#ffe0a010 45%,transparent 65%),radial-gradient(ellipse 80% 90% at 50% 45%,transparent 40%,#02120c99),var(--cloth) 0 0/300px;box-shadow:inset 0 0 0 6px #3a2012,inset 0 0 0 7px #7a4a28,inset 0 6px 16px 6px #000a;justify-content:center;align-content:center;align-items:center;
 grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" auto "pl h3 w3 s3 s2 s1 w1 h1 pr" auto "pl h3 w3 s3 s0 s1 w1 h1 pr" auto "pl w0 w0 w0 w0 w0 w0 w0 pr" auto/minmax(112px,1fr) auto auto auto auto auto auto auto minmax(112px,1fr)}
 .pl{grid-area:pl}.pr{grid-area:pr}.pl,.pr{align-self:stretch;display:flex;flex-direction:column;gap:8px}.pr{align-items:flex-end}
 #info{font-weight:700;line-height:1.35}#info b{display:block;font:800 1.5em/1.2 var(--fh)}#info span[hidden]{display:none!important}#info span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#info svg{width:34px;height:46px;margin:2px 0 6px}
@@ -141,28 +141,36 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 
 /* 紙：木枠に張った和紙 */
 #sheet{background:radial-gradient(ellipse at 50% 40%,#1a0d07a6,#0a0402e0)}
-#box{background:#f4ead2 url(washi.webp) 0 0/360px padding-box;border:27px solid #0000;border-image:url(gaku.webp) 116/58px stretch;border-radius:0;padding:20px 24px;box-shadow:none;filter:drop-shadow(0 18px 30px #000b);color:#2a160b;animation:rise .2s ease-out}
+#box{background:var(--bc) var(--bi) 0 0/360px padding-box;border:27px solid #0000;border-image:url(gaku.webp) 116/58px stretch;border-radius:0;padding:20px 24px;box-shadow:none;filter:drop-shadow(0 18px 30px #000b);color:var(--bk);animation:rise .2s ease-out}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 #box:focus{outline:0}
-#box h2{display:flex;align-items:center;gap:12px;font-size:34px;padding-bottom:12px;margin-bottom:14px;border-bottom:3px double #a98754}#box h2 svg{width:34px;height:46px;margin:-4px 0 0}
-#box h3{color:#8c2417;border-bottom:1px solid #cdb586;padding-bottom:4px}
+#box h2{display:flex;align-items:center;gap:12px;font-size:34px;padding-bottom:12px;margin-bottom:14px;border-bottom:3px double var(--bt)}#box h2 svg{width:34px;height:46px;margin:-4px 0 0}
+#box h3{color:var(--br);border-bottom:1px solid var(--bl);padding-bottom:4px}
 #box button,#box button:not(.go){font:800 clamp(18px,2.2vw,22px)/1.15 var(--fh);border:solid #0000;border-width:.62em .98em .72em;border-image:url(kami.webp) 49 75 57 75 fill/.62em .98em .72em stretch;background:none;color:#2b170b;text-shadow:none;border-radius:4px;box-shadow:0 .16em .3em #0009;min-height:0;padding:5px 9px}
 #box button.go{border-image-source:url(kami-aka.webp);color:#fdf0d0;text-shadow:0 1px 1px #3a0904}
 #box button:active{transform:translateY(2px)}#box button:disabled{opacity:.6}
-#box .row{margin:0;padding:9px 0;border-bottom:1px dotted #b99c68}#box .row>b{font:800 1.08em/1.3 var(--fh);width:7.6em}
+#box .row{margin:0;padding:9px 0;border-bottom:1px dotted var(--bd)}#box .row>b{font:800 1.08em/1.3 var(--fh);width:7.6em}
 #box .row button[aria-pressed]{font-size:clamp(17px,2vw,20px);padding:4px 8px;min-height:0;color:#4a2f1c}
 #box .row button[aria-pressed=true]{border-image-source:url(kami-aka.webp);background:none;color:#fdf0d0;text-shadow:0 1px 1px #3a0904}
-#box .end{z-index:2;background:#eadcba;border-top:1px solid #cdb586;padding:14px 24px 16px;margin:16px -24px -20px;bottom:-20px}
-#box table td,#box table th{border-color:#cdb586}
+#box .end{z-index:2;background:var(--bf);border-top:1px solid var(--bl);padding:14px 24px 16px;margin:16px -24px -20px;bottom:-20px}
+#box table td,#box table th{border-color:var(--bl)}
 .fuda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
 #box .fuda button{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(19px,2.6vw,27px);padding:3px 8px}.fuda svg{width:31px;height:42px;margin-bottom:3px}#box .fuda .wide{grid-column:1/3}
 #box .now{display:flex;flex-wrap:wrap;gap:4px 22px;font:800 1.15em/1.4 var(--fh);margin:0}
-#box .mat{background:radial-gradient(ellipse at 50% 30%,#ffe0a02e,transparent 70%),url(felt.webp) 0 0/300px;box-shadow:inset 0 0 0 5px #3a2012,inset 0 0 0 6px #7a4a28,inset 0 5px 12px 5px #0009;padding:20px 18px 14px;margin:8px 0 14px}#box .mat .tl{margin:0}#box .mat .tl svg{width:min(45px,4.1vw)}
+#box .mat{background:radial-gradient(ellipse at 50% 30%,#ffe0a02e,transparent 70%),var(--cloth) 0 0/300px;box-shadow:inset 0 0 0 5px #3a2012,inset 0 0 0 6px #7a4a28,inset 0 5px 12px 5px #0009;padding:20px 18px 14px;margin:8px 0 14px}#box .mat .tl{margin:0}#box .mat .tl svg{width:min(45px,4.1vw)}
 #box .mat .sm{border:0;color:#fff3d2;padding:12px 0 0}
-#box .hop{position:sticky;top:-20px;z-index:2;margin:0 -24px;padding:10px 24px;background:#f1e6cbf5;border-bottom:1px solid #cdb586;flex-wrap:nowrap;overflow-x:auto}#box .hop button{flex:1 0 auto;font-size:19px;padding:3px 6px}
-.yk b{font-family:var(--fh)}.yk{border-color:#cdb586}.yk[id]{scroll-margin-top:60px}#box h3[id]{scroll-margin-top:70px}
-#box .code{font-size:clamp(46px,10vw,72px);color:#8c2417}
+#box .hop{position:sticky;top:-20px;z-index:2;margin:0 -24px;padding:10px 24px;background:var(--bf);border-bottom:1px solid var(--bl);flex-wrap:nowrap;overflow-x:auto}#box .hop button{flex:1 0 auto;font-size:19px;padding:3px 6px}
+.yk b{font-family:var(--fh)}.yk{border-color:var(--bl)}.yk[id]{scroll-margin-top:60px}#box h3[id]{scroll-margin-top:70px}
+#box .code{font-size:clamp(46px,10vw,72px);color:var(--br)}
 @media(max-width:600px){#box{padding:14px 14px;border-width:16px;border-image-width:34px}#box h2{font-size:27px}#box .hop{margin:0 -14px;padding:8px 14px;top:-14px}#box .end{bottom:-14px;margin:14px -14px -14px;padding:10px 14px 12px}#box .fuda button{gap:5px;padding:2px 0;font-size:17px;white-space:nowrap}.fuda svg{width:28px;height:38px}#box .row>b{width:100%}}
+/* 画面の地の色（設定の「画面の地」） */
+:root{--bc:#f4ead2;--bi:url(washi.webp);--bk:#2a160b;--br:#8c2417;--bn:#a8231a;--bl:#cdb586;--bd:#b99c68;--bt:#a98754;--bf:#eadcba;--bu:#12624a;--cloth:url(felt.webp)}
+[data-ji=kuro],[data-ji=kon],[data-ji=hai],[data-ji=midori]{--bk:#f8eed6;--br:#f0cf8c;--bn:#ffae9c;--bl:#ffffff38;--bd:#ffffff45;--bt:#c9a45c;--bu:#d8b25f}
+[data-ji=kuro]{--bc:#222123;--bi:url(mat-kuro.webp);--bf:#151416}[data-ji=kon]{--bc:#162139;--bi:url(mat-kon.webp);--bf:#0d1526}
+[data-ji=hai]{--bc:#5c5f63;--bi:url(mat-hai.webp);--bf:#414448;--bn:#ffc4b5}[data-ji=midori]{--bc:#16684e;--bi:url(felt.webp);--bf:#0c4435}
+/* 卓の布の色（設定の「卓の布」） */
+[data-nuno=kuro]{--cloth:url(mat-kuro.webp)}[data-nuno=kon]{--cloth:url(mat-kon.webp)}[data-nuno=hai]{--cloth:url(mat-hai.webp)}
+#box .w,#box .big{color:var(--bn)}#box .br u{background:var(--bu)}#box a{color:var(--br)}
 </style>
 <div id="sheet" hidden role="dialog" aria-modal="true"><div id="box" tabindex="-1"></div></div>
 
@@ -652,7 +660,7 @@ const NM=['あなた','下家','対面','上家'],KJ='一二三四五六七八�
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const N=i=>i&&G.names?.[i]?esc(G.names[i]):NM[i];
 const nameK=k=>k<27?KJ[k%9]+'萬筒索'[k/9|0]:HN[k-27];
-const S={help:true,snd:true,spd:0,nocall:false,mp:1,dice:true,font:'fude',len:4,lv:1,ura:true,...store.get('mj-set')};
+const S={help:true,snd:true,spd:0,nocall:false,mp:1,dice:true,font:'fude',ji:'washi',nuno:'midori',len:4,lv:1,ura:true,...store.get('mj-set')};
 let home=true;
 // トップページ。対局は止めておき「続きから」で再開する
 function setHome(v){
@@ -666,7 +674,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 7';
+const VER='2027-01-01 8';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -676,13 +684,13 @@ async function update(b){
     const v=/const VER='([^']+)'/.exec(await q.text())?.[1];if(!v)throw 0;
     if(v===VER){say('最新の版です。');b.disabled=false;return}
     say('新しい版（'+v+'）に入れ替えています…');save();
-    await Promise.all([u,...['title.jpg','title-logo.webp','kami.webp','kami-aka.webp','gaku.webp','tiles.webp','felt.webp','wood.webp','washi.webp','dice.webp','hikidashi.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
+    await Promise.all([u,...['title.jpg','title-logo.webp','mat-kuro.webp','mat-kon.webp','mat-hai.webp','kami.webp','kami-aka.webp','gaku.webp','tiles.webp','felt.webp','wood.webp','washi.webp','dice.webp','hikidashi.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
     location.replace(u+'?v='+encodeURIComponent(v));
   }catch{say('確かめられませんでした。インターネットにつながっているか見て、もう一度押してください。');b.disabled=false}
 }
 let net=null,reps={},asks=null,sent='',rdy=new Set();
 const hum=i=>i===0||!!(net&&net.role==='host'&&net.seats.some(s=>s.seat===i&&!s.away)),guest=()=>net?.role==='guest';
-const setFont=()=>{document.documentElement.dataset.font=S.font;capKey='';fit()};
+const setFont=()=>{Object.assign(document.documentElement.dataset,{font:S.font,ji:S.ji,nuno:S.nuno});capKey='';fit()};
 let G=null,sel=null,rii=false,ask=null,timer=0,say=null,dl=null,dz=null,sheet='',live=false;
 
 // ---- 牌の絵 ---- tiles.webp に 9×4 で並ぶ（牌の種類の順、34番目が背中）
@@ -1100,7 +1108,7 @@ function menu(){
   ${opt('len','長さ',[[4,'東風戦'],[8,'半荘']])}${opt('lv','CPUの強さ',[[0,'やさしい'],[1,'ふつう']])}${opt('ura','一発・裏ドラ',[[true,'あり'],[false,'なし']])}${opt('help','手助け',[[true,'あり'],[false,'なし']])}
   <div class="end"><button data-c="back">戻る</button><button data-c="rule">ルール</button><button class="go" data-c="new">対局を始める</button></div>`);
 }
-function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
+function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('ji','画面の地',[['washi','和紙'],['kuro','黒'],['kon','濃紺'],['hai','グレー'],['midori','緑']])}${opt('nuno','卓の布',[['midori','緑'],['kuro','黒'],['kon','濃紺'],['hai','グレー']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
   <div class="row"><b>アプリ更新</b><button data-c="update">最新の版にする</button><span>今の版：${VER}</span></div><p id="upMsg" role="status"></p>
   <div class="end"><button class="go" data-c="back">閉じる</button></div>`)}
 const fresh=()=>{G=newGame({len:S.len,lv:S.lv,ura:S.ura});live=true;ask=null;asks=null;reps={};rdy.clear();sel=null;rii=false;say=null;handStart()};
@@ -1154,7 +1162,7 @@ let ret=null;
 const back=()=>{const f=ret;ret=null;f?f():home||live?close():net?lobby():G&&G.phase==='over'?showFinal():menu()};
 $('box').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.s){S[d.s]=JSON.parse(d.v);store.set('mj-set',S);$('box').querySelectorAll(`[data-s=${d.s}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(d.s==='mp')draw_();if(d.s==='font')setFont();return}
+  if(d.s){S[d.s]=JSON.parse(d.v);store.set('mj-set',S);$('box').querySelectorAll(`[data-s=${d.s}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(d.s==='mp')draw_();if(['font','ji','nuno'].includes(d.s))setFont();return}
   if(d.k)return kick(d.k);
   if(d.j){$('y'+d.j).scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.f){recF=+d.f;return rec()}

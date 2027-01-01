@@ -24,7 +24,7 @@ svg.t{display:block;flex:none;border-radius:9%/6.6%;background:#f5eedb url(tiles
 grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" auto "pl h3 w3 s3 s2 s1 w1 h1 pr" auto "pl h3 w3 s3 s0 s1 w1 h1 pr" auto "pl w0 w0 w0 w0 w0 w0 w0 pr" auto/minmax(112px,1fr) auto auto auto auto auto auto auto minmax(112px,1fr)}
 .pl{grid-area:pl}.pr{grid-area:pr}.pl,.pr{align-self:stretch;display:flex;flex-direction:column;gap:8px}.pr{align-items:flex-end}
 #info{font-weight:700;line-height:1.35}#info b{display:block;font:800 1.5em/1.2 var(--fh)}#info span[hidden]{display:none!important}#info span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}#info svg{width:34px;height:46px;margin:2px 0 6px}
-#nav{display:flex;flex-direction:column;align-items:flex-end;gap:6px}#nav button{padding:6px 10px;min-height:48px}
+#nav{display:flex;flex-direction:column;align-items:flex-end;gap:6px}#nav button{font-size:20px;padding:3px 6px;min-height:0}
 .nm{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;margin:0;padding:2px 7px;font-weight:700;border-radius:8px;white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
 .nm i{font:800 1.05em/1 var(--fh);color:#1d1310;background:var(--dim);border-radius:4px;padding:3px 5px}
 .dl i{background:var(--red);color:#fff}.on{background:#ffe27a;color:#2b1a10}.nm em{font-style:normal;background:var(--red);color:#fff;border-radius:6px;padding:0 8px}
@@ -64,10 +64,10 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #hint .ch{margin:0;gap:4px 10px}#hint .ch span{display:flex;align-items:center;gap:4px;font-size:1em}#hint svg{width:36px;height:49px}
 #hint .y{color:#ffe27a}#hint .n{color:#ffb7a8}
 #act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
-#act button{font-size:clamp(18px,3.2vw,25px);min-width:76px;min-height:58px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-#act svg.t{width:32px;height:44px;box-shadow:0 1px 0 #8a5a1c}
-#act button,#nav button{background:url(fuda-long.webp) center/100% 100%;color:#f6e7c8;text-shadow:0 -1px 1px #1a0c05;border-radius:5px;filter:drop-shadow(0 4px 4px #0008)}#nav #bY{background-image:url(fuda-dark.webp)}
-#act .lt{background-image:url(fuda-wood.webp);color:#28130a;text-shadow:none}#act .go{background-image:url(fuda-red.webp)}#act button:active,#nav button:active{transform:translateY(2px)}
+#act button{font-size:clamp(18px,3.2vw,25px);min-width:76px;min-height:58px;padding:2px 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#act svg.t{width:27px;height:37px;box-shadow:0 1px 0 #8a5a1c}
+#act button,#nav button{border:solid #0000;border-width:.62em .98em .72em;border-image:url(kami.webp) 49 75 57 75 fill/.62em .98em .72em stretch;background:none;color:#2b170b;text-shadow:none;border-radius:4px;box-shadow:0 .16em .3em #0009;filter:none}
+#act .go{border-image-source:url(kami-aka.webp);color:#fdf0d0;text-shadow:0 1px 1px #3a0904}#act button:active,#nav button:active{transform:translateY(2px)}
 #hand{display:flex;justify-content:center;align-items:flex-end;padding-top:36px;--h:min(76px,11.5vh,calc((100vw - 38px)/14))}
 #hand button{flex:none;padding:0 1px;background:none;width:var(--h);min-height:0;position:relative;transition:transform .1s;border-radius:4px}
 #hand svg.t{width:100%;height:auto;box-shadow:0 -2px 0 #d8caa2,0 -4px 0 #c08a3c,0 -5px 0 #8a5a1c,0 5px 7px #000a}
@@ -102,19 +102,28 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 #top img{width:100%}#top img.bg{position:absolute;inset:0;height:100%;object-fit:cover;object-position:46% 100%}
 #top::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0d0603b3,transparent 22%),linear-gradient(80deg,#0d060399,transparent 30%)}
 #top h1{position:absolute;z-index:2;left:50%;top:0;transform:translate(-50%,-17%);width:min(74vw,104vh);margin:0;filter:drop-shadow(0 12px 10px #000b)}#top h1 img{position:static;display:block;height:auto}
-#tb{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(270px,27vw);display:grid;gap:13px}
-#tb button{font:800 clamp(20px,2.4vw,28px)/1.1 var(--fh);min-height:70px;padding:5px 8px 7px;border-radius:5px;background:url(fuda-long.webp) center/100% 100%;color:#f6e7c8;text-shadow:0 -1px 1px #1a0c05;filter:drop-shadow(-3px 7px 6px #000a)}
-#tb button:active{transform:translateY(2px)}
-#tb div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#tb div button{font-size:20px;min-height:54px;padding:4px;background-image:url(fuda-dark.webp);color:#f0dcb0;text-shadow:0 -1px 1px #1a0c05}
+/* 小引き出し。引き出し1つがボタン1つ、文字は名札の紙の上 */
+#tb{position:absolute;z-index:2;left:calc(1.2vw + env(safe-area-inset-left,0px));bottom:calc(.6vh + env(safe-area-inset-bottom,0px));--cw:min(25.5vw,54vh);width:var(--cw);aspect-ratio:860/991;background:url(hikidashi.webp) 0 0/100% 100%}
+#tb button{position:absolute;padding:0;min-height:0;border-radius:3px;background:none;color:#2b170b;transition:transform .12s}
+#tb span{position:absolute;display:grid;place-items:center;white-space:nowrap;font:800 calc(var(--cw)*.068)/1 var(--fh);letter-spacing:0;padding-bottom:.06em}
+#tb button:active:not(:disabled){background:url(hikidashi.webp) var(--bp)/var(--bs);transform:scale(1.05) translateY(2%);box-shadow:0 8px 14px #000c;z-index:1}
+#tb button:disabled{cursor:default}#tb button:disabled span{opacity:.28}
+#tb [data-h=cont]{left:8.49%;top:10.74%;width:83.01%;height:16.60%;--bs:120.5% 602.3%;--bp:50.00% 12.88%}#tb [data-h=cont] span{left:15.7%;top:25.4%;width:54.7%;height:46.2%}
+#tb [data-h=play]{left:8.71%;top:29.71%;width:82.57%;height:16.35%;--bs:121.1% 611.7%;--bp:50.00% 35.51%}#tb [data-h=play] span{left:15.7%;top:25.8%;width:54.8%;height:46.5%}
+#tb [data-h=net]{left:9.08%;top:48.48%;width:81.84%;height:16.09%;--bs:122.2% 621.4%;--bp:50.00% 57.78%}#tb [data-h=net] span{left:15.6%;top:25.4%;width:54.8%;height:47.2%}
+#tb [data-h=yaku]{left:9.45%;top:66.94%;width:25.46%;height:19.41%;--bs:392.7% 515.1%;--bp:12.68% 83.06%}#tb [data-h=yaku] span{left:17.9%;top:19.1%;width:62.7%;height:33.2%}
+#tb [data-h=rec]{left:37.42%;top:66.94%;width:25.24%;height:19.41%;--bs:396.2% 515.1%;--bp:50.05% 83.06%}#tb [data-h=rec] span{left:18.1%;top:19.1%;width:63.3%;height:33.2%}
+#tb [data-h=set]{left:65.01%;top:66.94%;width:25.46%;height:19.41%;--bs:392.7% 515.1%;--bp:87.22% 83.06%}#tb [data-h=set] span{left:19.4%;top:19.1%;width:63.0%;height:33.2%}
 @media(orientation:portrait){#top img.bg{height:84%;object-position:53% 100%}#top::before{background:linear-gradient(#0d0603b3,transparent 20%),linear-gradient(transparent 68%,#1b0f09 83.5%)}#top h1{width:min(97vw,78vh);transform:translate(-50%,-3%)}
-#tb{left:0;right:0;margin:auto;width:min(560px,100% - 28px);bottom:calc(16px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;gap:11px}#tb .wide,#tb div{grid-column:1/3}#tb button{min-height:62px;font-size:clamp(19px,3.2vw,26px)}#tb div button{min-height:50px;font-size:19px;background-image:url(fuda-long.webp)}}
+#tb{--cw:min(42vw,40vh)}}
+@media(orientation:portrait) and (max-width:600px){#tb{--cw:min(64vw,44vh)}}
 </style>
 <div id="top"><img class="bg" src="title.jpg" alt="雪の夜の居間。こたつの上で麻雀の対局中、茶トラの猫がこたつ布団から顔を出して眠っている"><h1><img src="title-logo.webp" width="1900" height="551" alt="昔ながらの麻雀"></h1><nav id="tb"></nav></div>
 <style>
 #sheet{position:fixed;inset:0;background:#160a06b0;display:grid;place-items:center;padding:14px;z-index:5}#sheet[hidden]{display:none}
 #box{background:var(--ivory);color:#2b1a10;border-radius:14px;width:min(860px,100%);max-height:100%;overflow-y:auto;padding:22px;box-shadow:0 14px 40px #000a}
 #box h2{font-size:32px;margin-bottom:10px}#box h3{font-size:1.25em;margin:18px 0 6px}#box p{margin:0 0 10px}
-#box .ch svg{width:46px;height:63px;margin-bottom:5px}.end{position:sticky;bottom:-22px;background:var(--ivory);padding:10px 0 20px}#box button:not(.go){background:#ead9b8;color:#2b1a10}#box button[aria-pressed=true]{background:#12624a;color:#fff}
+#box .ch svg{width:46px;height:63px;margin-bottom:5px}.end{position:sticky;bottom:-22px;background:var(--ivory);padding:10px 0 20px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.row>b{width:7.5em}
 .end{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:12px 0 -22px}
 .tl{display:flex;flex-wrap:wrap;gap:8px 1px;align-items:flex-end;margin:6px 0 14px}.tl svg{width:clamp(17px,4.9vw,50px);height:auto}.tl i{width:9px}
@@ -125,35 +134,35 @@ grid-template:"pl h2 h2 h2 h2 h2 h2 h2 pr" auto "pl w2 w2 w2 w2 w2 w2 w2 pr" aut
 .yk{border-bottom:1px solid #d9c7a2;padding:10px 0 0}.yk b{font-size:1.25em}.yk small{font-size:.95em;float:right;padding-top:3px}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}.kp b{display:block;font:800 30px/1.2 var(--fh)}
 .br{display:grid;grid-template-columns:3em 1fr 7.5em;gap:8px;align-items:center;margin:5px 0}.br u{display:block;height:20px;background:#12624a;border-radius:3px;min-width:2px}
-#box li button{min-height:44px!important;margin-left:10px}#box li{margin-bottom:6px}#box ul{padding-left:1.3em;margin:6px 0}
+#box li button{font-size:17px!important;margin-left:10px}#box li{margin-bottom:6px}#box ul{padding-left:1.3em;margin:6px 0}
 #box input{font:700 24px/1.2 var(--fb);padding:10px 12px;border:2px solid #b89a63;border-radius:8px;background:#fff;color:#2b1a10;width:100%;max-width:280px;-webkit-user-select:text;user-select:text}
 #box label{display:block;font-weight:700;margin:10px 0 4px}.code{font:800 64px/1.1 var(--fh);color:#a8231a;letter-spacing:.06em;margin:4px 0 10px}
 #box a{color:#12624a;font-weight:700}#box ol{padding-left:1.3em}.nm .aw{background:#4b6fa8}
 
 /* 紙：木枠に張った和紙 */
 #sheet{background:radial-gradient(ellipse at 50% 40%,#1a0d07a6,#0a0402e0)}
-#box{background:#f4ead2 url(washi.webp) 0 0/360px;border:13px solid #3a2012;border-image:url(wood.webp) 70/13px stretch;border-radius:0;padding:20px 24px;box-shadow:0 2px 0 #b07a48,0 24px 60px #000c;color:#2a160b;animation:rise .2s ease-out}
+#box{background:#f4ead2 url(washi.webp) 0 0/360px padding-box;border:27px solid #0000;border-image:url(gaku.webp) 116/58px stretch;border-radius:0;padding:20px 24px;box-shadow:none;filter:drop-shadow(0 18px 30px #000b);color:#2a160b;animation:rise .2s ease-out}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 #box:focus{outline:0}
 #box h2{display:flex;align-items:center;gap:12px;font-size:34px;padding-bottom:12px;margin-bottom:14px;border-bottom:3px double #a98754}#box h2 svg{width:34px;height:46px;margin:-4px 0 0}
 #box h3{color:#8c2417;border-bottom:1px solid #cdb586;padding-bottom:4px}
-#box button,#box button:not(.go){font:800 clamp(18px,2.3vw,23px)/1.15 var(--fh);background:url(fuda-wood.webp) center/100% 100%;color:#28130a;border-radius:5px;min-height:56px;padding:6px 18px 8px;filter:drop-shadow(0 3px 3px #3a201266)}
-#box button.go{background-image:url(fuda-red.webp);color:#f6e7c8;text-shadow:0 -1px 1px #2c0603}
+#box button,#box button:not(.go){font:800 clamp(18px,2.2vw,22px)/1.15 var(--fh);border:solid #0000;border-width:.62em .98em .72em;border-image:url(kami.webp) 49 75 57 75 fill/.62em .98em .72em stretch;background:none;color:#2b170b;text-shadow:none;border-radius:4px;box-shadow:0 .16em .3em #0009;min-height:0;padding:5px 9px}
+#box button.go{border-image-source:url(kami-aka.webp);color:#fdf0d0;text-shadow:0 1px 1px #3a0904}
 #box button:active{transform:translateY(2px)}#box button:disabled{opacity:.6}
 #box .row{margin:0;padding:9px 0;border-bottom:1px dotted #b99c68}#box .row>b{font:800 1.08em/1.3 var(--fh);width:7.6em}
-#box .row button[aria-pressed]{background:#fffaf0a6;border:2px solid #b99c68;color:#5d4330;filter:none;min-height:52px;padding:4px 16px}
-#box .row button[aria-pressed=true]{background:url(fuda-long.webp) center/100% 100% border-box;border-color:transparent;color:#fbeecb;text-shadow:0 -1px 1px #1a0c05;filter:drop-shadow(0 3px 3px #3a201288)}
-#box .end{background:#eadcbaf2;border-top:1px solid #cdb586;padding:14px 24px 16px;margin:16px -24px -20px;bottom:-20px}
+#box .row button[aria-pressed]{font-size:clamp(17px,2vw,20px);padding:4px 8px;min-height:0;color:#4a2f1c}
+#box .row button[aria-pressed=true]{border-image-source:url(kami-aka.webp);background:none;color:#fdf0d0;text-shadow:0 1px 1px #3a0904}
+#box .end{z-index:2;background:#eadcba;border-top:1px solid #cdb586;padding:14px 24px 16px;margin:16px -24px -20px;bottom:-20px}
 #box table td,#box table th{border-color:#cdb586}
 .fuda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
-#box .fuda button{display:flex;align-items:center;justify-content:center;gap:14px;min-height:84px;font-size:clamp(20px,2.9vw,30px)}.fuda svg{width:36px;height:49px;margin-bottom:4px}#box .fuda .wide{grid-column:1/3}
+#box .fuda button{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(19px,2.6vw,27px);padding:3px 8px}.fuda svg{width:31px;height:42px;margin-bottom:3px}#box .fuda .wide{grid-column:1/3}
 #box .now{display:flex;flex-wrap:wrap;gap:4px 22px;font:800 1.15em/1.4 var(--fh);margin:0}
-#box .mat{background:radial-gradient(ellipse at 50% 30%,#ffe0a02e,transparent 70%),url(felt.webp) 0 0/300px;box-shadow:inset 0 0 0 5px #3a2012,inset 0 0 0 6px #7a4a28,inset 0 5px 12px 5px #0009;padding:20px 18px 14px;margin:8px 0 14px}#box .mat .tl{margin:0}
+#box .mat{background:radial-gradient(ellipse at 50% 30%,#ffe0a02e,transparent 70%),url(felt.webp) 0 0/300px;box-shadow:inset 0 0 0 5px #3a2012,inset 0 0 0 6px #7a4a28,inset 0 5px 12px 5px #0009;padding:20px 18px 14px;margin:8px 0 14px}#box .mat .tl{margin:0}#box .mat .tl svg{width:min(45px,4.1vw)}
 #box .mat .sm{border:0;color:#fff3d2;padding:12px 0 0}
-#box .hop{position:sticky;top:-20px;z-index:2;margin:0 -24px;padding:10px 24px;background:#f1e6cbf5;border-bottom:1px solid #cdb586;flex-wrap:nowrap;overflow-x:auto}#box .hop button{flex:1 0 auto;min-height:50px;padding:4px 12px}
+#box .hop{position:sticky;top:-20px;z-index:2;margin:0 -24px;padding:10px 24px;background:#f1e6cbf5;border-bottom:1px solid #cdb586;flex-wrap:nowrap;overflow-x:auto}#box .hop button{flex:1 0 auto;font-size:19px;padding:3px 6px}
 .yk b{font-family:var(--fh)}.yk{border-color:#cdb586}.yk[id]{scroll-margin-top:60px}#box h3[id]{scroll-margin-top:70px}
 #box .code{font-size:clamp(46px,10vw,72px);color:#8c2417}
-@media(max-width:600px){#box{padding:14px 14px;border-width:9px;border-image-width:9px}#box h2{font-size:27px}#box .hop{margin:0 -14px;padding:8px 14px;top:-14px}#box .end{bottom:-14px;margin:14px -14px -14px;padding:10px 14px 12px}#box .fuda button{min-height:70px;gap:8px;padding:4px 8px}.fuda svg{width:28px;height:38px}#box .row>b{width:100%}}
+@media(max-width:600px){#box{padding:14px 14px;border-width:16px;border-image-width:34px}#box h2{font-size:27px}#box .hop{margin:0 -14px;padding:8px 14px;top:-14px}#box .end{bottom:-14px;margin:14px -14px -14px;padding:10px 14px 12px}#box .fuda button{gap:5px;padding:2px 0;font-size:17px;white-space:nowrap}.fuda svg{width:28px;height:38px}#box .row>b{width:100%}}
 </style>
 <div id="sheet" hidden role="dialog" aria-modal="true"><div id="box" tabindex="-1"></div></div>
 
@@ -649,7 +658,7 @@ let home=true;
 function setHome(v){
   home=v;$('top').hidden=!v;if(!v)return;
   const on=G&&live;
-  $('tb').innerHTML=(on?'<button class="go wide" data-h="cont">続きから</button>':'')+`<button class="${on?'lt':'go'}" data-h="play">${on?'新しい対局':'対局を始める'}</button><button class="lt" data-h="net">人と対戦する</button><div><button data-h="yaku">役</button><button data-h="rec">成績</button><button data-h="set">設定</button></div>`;
+  $('tb').innerHTML=[['cont','続きから'],['play','新しい対局'],['net','人と対戦する'],['yaku','役'],['rec','成績'],['set','設定']].map(([h,t])=>`<button data-h="${h}"${h==='cont'&&!on?' disabled':''}><span>${t}</span></button>`).join('');
 }
 $('tb').onclick=e=>{
   const h=e.target.closest('button')?.dataset.h;if(!h)return;ret=null;
@@ -657,7 +666,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 6';
+const VER='2027-01-01 7';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -667,7 +676,7 @@ async function update(b){
     const v=/const VER='([^']+)'/.exec(await q.text())?.[1];if(!v)throw 0;
     if(v===VER){say('最新の版です。');b.disabled=false;return}
     say('新しい版（'+v+'）に入れ替えています…');save();
-    await Promise.all([u,...['title.jpg','title-logo.webp','fuda-red.webp','fuda-wood.webp','fuda-dark.webp','fuda-long.webp','tiles.webp','felt.webp','wood.webp','washi.webp','dice.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
+    await Promise.all([u,...['title.jpg','title-logo.webp','kami.webp','kami-aka.webp','gaku.webp','tiles.webp','felt.webp','wood.webp','washi.webp','dice.webp','hikidashi.webp'].map(f=>new URL(f,u).href)].map(x=>fetch(x,{cache:'reload'}).catch(()=>{})));
     location.replace(u+'?v='+encodeURIComponent(v));
   }catch{say('確かめられませんでした。インターネットにつながっているか見て、もう一度押してください。');b.disabled=false}
 }
@@ -1159,8 +1168,8 @@ $('box').onclick=e=>{
     case'next':sheet='';$('sheet').hidden=true;if(guest()){send({t:'next'});return}rdy.add(0);return goNext();
     case'tbl':$('sheet').hidden=true;$('act').innerHTML='<button class="go" id="bk">結果に戻る</button>';$('bk').onclick=ev=>{ev.stopPropagation();showRes()};return;
     case'menu':setHome(true);return menu();
-    case'home':close();clearTimeout(timer);timer=0;return setHome(true);
-    case'new':fresh();setHome(false);return close();
+    case'home':close();clearTimeout(timer);timer=0;save();return setHome(true);
+    case'new':fresh();save();setHome(false);return close();
     case'rule':ret=here;return rule();
     case'yaku':ret=here;return yaku();
     case'rec':ret=here;return rec();case'set':ret=here;return setting();

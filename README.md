@@ -33,7 +33,8 @@ CPU3人を相手に、または2人から4人で打つ、4人打ちの麻雀ア�
 ## ファイル
 
 - `title.jpg`：トップページの絵。
-- `title-logo.webp`、`fuda-*.webp`：題名の看板と、ボタンの木札。
+- `title-logo.webp`、`hikidashi.webp`：題名の看板と、トップページの小引き出し。
+- `kami.webp`、`kami-aka.webp`、`gaku.webp`：引き出し風のボタンと、画面の額縁。
 - `index.html`：アプリ本体。前半の `<script id="engine">` が麻雀のしくみ、後半が画面です。
 
 更新するときは、`index.html` の `const VER='…'` を新しい値に変えます。「設定」の「アプリ更新」は、この値を比べて新しい版があるかを見ます。

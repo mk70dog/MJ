@@ -677,7 +677,7 @@ const NM=['あなた','下家','対面','上家'],KJ='一二三四五六七八�
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const N=i=>i&&G.names?.[i]?esc(G.names[i]):NM[i];
 const nameK=k=>k<27?KJ[k%9]+'萬筒索'[k/9|0]:HN[k-27];
-const S={help:true,snd:true,spd:0,nocall:false,mp:1,dice:true,font:'fude',ji:'kon',nuno:'midori',len:4,lv:1,ura:true,...store.get('mj-set')};if(!['kon','hai','midori'].includes(S.ji))S.ji='kon';
+const S={help:true,snd:true,vo:true,vt:1,vc:[],spd:0,nocall:false,mp:1,dice:true,font:'fude',ji:'kon',nuno:'midori',len:4,lv:1,ura:true,...store.get('mj-set')};if(!['kon','hai','midori'].includes(S.ji))S.ji='kon';
 let home=true;
 // トップページ。対局は止めておき「続きから」で再開する
 function setHome(v){
@@ -691,7 +691,7 @@ $('tb').onclick=e=>{
 };
 const online_=()=>online();
 // アプリ更新：置いてある最新の版を読み、違っていれば保存データを残したまま入れ替える
-const VER='2027-01-01 11';
+const VER='2027-01-02 1';
 async function update(b){
   const m=$('upMsg'),say=t=>{if(m.isConnected)m.textContent=t};
   if(window.claude)return say('Claude の中では、アプリを開き直すと最新の版になります。');
@@ -724,6 +724,46 @@ function click(v=.25,hz=2300){
   n.buffer=b;n.connect(f).connect(g).connect(ac.destination);n.start();
 }
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}},true);
+
+// ---- 声 ---- 端末に入っている日本語の声で「リーチ」「ポン」などを言う
+const SY=window.speechSynthesis,VW={'ロン':'あたり','九種九牌':'きゅうしゅ、きゅうはい'};
+const VN=[[/kyoko/i,'きょうこ（女）'],[/o-?ren/i,'おれん（女）'],[/otoya/i,'おとや（男）'],[/hattori/i,'はっとり（男）'],[/grandma/i,'おばあさん'],[/grandpa/i,'おじいさん'],[/eddy/i,'エディ（男）'],[/flo\b/i,'フロー（女）'],[/reed/i,'リード（男）'],[/rocko/i,'ロッコ（男）'],[/sandy/i,'サンディ（女）'],[/shelley/i,'シェリー（女）'],[/nanami/i,'ななみ（女）'],[/keita/i,'けいた（男）'],[/haruka/i,'はるか（女）'],[/ayumi/i,'あゆみ（女）'],[/sayaka/i,'さやか（女）'],[/ichiro/i,'いちろう（男）']];
+const VF=[[0,7,1],[3,2,4,17,13],[1,6,15],[2,5,3,9]];   // 席ごとに、先に使いたい声
+const VP=[[.6,'低い'],[.8,'少し低い'],[1,'ふつう'],[1.5,'高い']];
+const vIx=v=>VN.findIndex(x=>x[0].test(v.name));
+const jaV=()=>{const l=SY?SY.getVoices().filter(v=>/^ja/i.test(v.lang)):[],o=v=>{const i=vIx(v);return i<0?99:i};return l.sort((a,b)=>o(a)-o(b))};
+// 名前。同じ名前の声が2つあれば番号を付ける
+const vName=(v,l)=>{if(!v)return'端末の声';const n=x=>{const i=vIx(x);return i<0?x.name.replace(/\s*[(（].*$/,''):VN[i][1]},a=l.filter(x=>n(x)===n(v));return n(v)+(a.length>1?a.indexOf(v)+1:'')};
+// その席の声と高さ。選んでいなければ、4人がなるべく別の声になるように決める
+function vOf(i,l=jaV()){
+  const au=[];for(let k=0;k<4;k++)au[k]=VF[k].map(n=>l.find(v=>vIx(v)===n&&!au.includes(v))).find(Boolean)||l.find(v=>!au.includes(v))||l[k%(l.length||1)]||null;
+  const c=S.vc[i]||{},v=l.find(x=>x.voiceURI===c.v)||au[i],n=au.slice(0,i).filter(x=>x===au[i]).length;
+  return{v,p:c.p??(au[i]===v?[1,.6,1.5,.8][n?i:0]:1)};
+}
+let utt=null,woke=false;
+function speak(i,w){
+  if(!SY||!S.vo)return;
+  try{
+    const{v,p}=vOf(i),u=new SpeechSynthesisUtterance((VW[w]||w)+'！');u.lang='ja-JP';if(v)u.voice=v;u.pitch=p;u.rate=S.vt;
+    if(SY.speaking||SY.pending)SY.cancel();if(SY.paused)SY.resume();utt=u;woke=true;SY.speak(u);
+  }catch{}
+}
+// iPadは、画面に触れた時に一度使っておかないと、後で声が出ない
+addEventListener('click',()=>{if(woke||!SY||!S.vo)return;woke=true;try{const u=new SpeechSynthesisUtterance('');u.lang='ja-JP';u.volume=0;SY.speak(u)}catch{}},true);
+function voice(){
+  const l=jaV(),nm=['あなた','下家','対面','上家'];
+  open('voice',`<h2>声</h2>${SY?`<p>声と高さは、押すたびに変わって聞こえます。</p>${nm.map((n,i)=>{const o=vOf(i,l);return`<div class="row"><b>${n}</b><button class="go" data-w="t${i}">聞く</button><button data-w="v${i}"${l.length>1?'':' disabled'}>${esc(vName(o.v,l))}</button><button data-w="p${i}">高さ：${(VP.find(x=>x[0]===o.p)||VP[2])[1]}</button></div>`}).join('')}
+  ${opt('vt','話す速さ',[[.75,'ゆっくり'],[1,'ふつう'],[1.3,'はやい']])}<p>${l.length>1?'この端末には、日本語の声が'+l.length+'つ入っています。':'声の種類は、端末の声を使います。'}声が聞こえない時は、端末の音量と消音を確かめてください。</p>`:'<p>この端末では声を出せません。</p>'}<div class="end"><button class="go" data-c="back">戻る</button></div>`);
+}
+const WD=['リーチ','ポン','チー','ツモ','ロン'];let wd=0;
+function voiceSet(k,i){
+  const l=jaV(),o=vOf(i,l),c={v:o.v?.voiceURI,p:o.p},y=$('box').scrollTop;
+  if(k==='v'&&l.length)c.v=l[(l.indexOf(o.v)+1)%l.length].voiceURI;
+  if(k==='p')c.p=VP[(VP.findIndex(x=>x[0]===o.p)+1)%4][0];
+  if(k!=='t'){S.vc[i]=c;store.set('mj-set',S);voice();$('box').scrollTop=y}
+  const v=S.vo;S.vo=true;speak(i,k==='t'?WD[wd++%5]:'リーチ');S.vo=v;
+}
+SY?.addEventListener?.('voiceschanged',()=>{if(sheet==='voice')voice()});SY?.getVoices();
 
 // ---- 卓を描く ----
 const meldSide=(m,i)=>{let n=0;return meldHtml(m).replace(/<svg.*?<\/svg>/g,x=>`<span class="sw" style="z-index:${i===1?9-n++:0}">${x}</span>`)};
@@ -970,7 +1010,7 @@ function drawHint(o){
 // ---- 進める ----
 const save=()=>{if(!guest())store.set(net?'mj-on':'mj-game',G&&G.phase!=='over'?G:null)};
 function later(f,ms){clearTimeout(timer);timer=setTimeout(()=>{timer=0;f()},ms*[1.7,1,.45][S.spd])}
-function shout(s){if(!s)return 0;say=s;click(.5);const me=say;setTimeout(()=>{if(say===me){say=null;draw_()}},[1600,1000,700][S.spd]);return 800}
+function shout(s){if(!s)return 0;say=s;click(.5);speak(...s);const me=say;setTimeout(()=>{if(say===me){say=null;draw_()}},[1600,1000,700][S.spd]);return 800}
 // ---- サイコロ ---- dz={list:[{who,d,t,r,hide,btn}],i:何回目,k:0 振る前 1 転がる 2 出目}
 function handStart(){
   dl=0;dz=null;if(!S.dice||!G.d2)return;
@@ -1158,7 +1198,7 @@ function goNext(){
 }
 
 // ---- 紙（結果・役・成績・設定） ----
-const ICON={menu:33,set:32,yaku:9,rec:27,rule:18,on:30,lob:30,more:13};
+const ICON={menu:33,set:32,voice:28,yaku:9,rec:27,rule:18,on:30,lob:30,more:13};
 function open(n,h){sheet=n;if(n in ICON)h=h.replace('<h2>','<h2>'+T(ICON[n]));$('box').innerHTML=h;const c=$('box').querySelector('.end [data-c=back],.end [data-c=close]');const e=$('box').querySelector('.end'),m=(n==='res'||n==='fin')&&innerWidth>=600?[...e.children]:c?[c]:[];if(m.length){const u=document.createElement('div');u.className='up'+(m.length>1?' dbl':'');u.append(...m);$('box').prepend(u);if(!e.children.length)e.remove()}$('sheet').hidden=false;$('box').scrollTop=0;$('box').focus({preventScroll:true})}
 function close(){sheet='';$('sheet').hidden=true;$('box').innerHTML='';if(!home)run()}
 const LIM=r=>r.ym?(r.ym>1?r.ym+'倍役満':'役満'):r.b>=8000?'数え役満':r.b>=6000?'三倍満':r.b>=4000?'倍満':r.b>=3000?'跳満':r.b>=2000?'満貫':'';
@@ -1199,7 +1239,7 @@ function menu(){
   ${opt('len','長さ',[[4,'東風戦'],[8,'半荘']])}${opt('lv','CPUの強さ',[[0,'やさしい'],[1,'ふつう']])}${opt('ura','一発・裏ドラ',[[true,'あり'],[false,'なし']])}${opt('help','手助け',[[true,'あり'],[false,'なし']])}
   <div class="end"><button data-c="back">戻る</button><button data-c="rule">ルール</button><button class="go" data-c="new">対局を始める</button></div>`);
 }
-function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('ji','画面の地',[['kon','濃紺'],['hai','グレー'],['midori','緑']])}${opt('nuno','卓の布',[['midori','緑'],['kuro','黒'],['kon','濃紺'],['hai','グレー']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}
+function setting(){open('set',`<h2>設定</h2>${opt('help','手助け',[[true,'あり'],[false,'なし']])}${opt('spd','進む速さ',[[0,'ゆっくり'],[1,'ふつう'],[2,'はやい']])}${opt('nocall','ポン・チー',[[false,'きく'],[true,'きかない']])}${opt('mp','鳴いた牌',[[1,'手牌の横'],[2,'名前の下'],[3,'右にまとめる']])}${opt('ji','画面の地',[['kon','濃紺'],['hai','グレー'],['midori','緑']])}${opt('nuno','卓の布',[['midori','緑'],['kuro','黒'],['kon','濃紺'],['hai','グレー']])}${opt('font','文字',[['fude','筆文字'],['min','明朝'],['go','ゴシック']])}${opt('dice','サイコロ',[[true,'振る'],[false,'省く']])}${opt('snd','効果音',[[true,'あり'],[false,'なし']])}${opt('vo','声',[[true,'あり'],[false,'なし']]).replace('</div>','<button data-c="voice">声を選ぶ</button></div>')}
   <div class="row"><b>アプリ更新</b><button data-c="update">最新の版にする</button><span>今の版：${VER}</span></div><p id="upMsg" role="status"></p>
   <div class="end"><button class="go" data-c="back">閉じる</button></div>`)}
 const fresh=()=>{G=newGame({len:S.len,lv:S.lv,ura:S.ura});live=true;ask=null;asks=null;reps={};rdy.clear();sel=null;rii=false;say=null;handStart()};
@@ -1253,7 +1293,8 @@ let ret=null;
 const back=()=>{const f=ret;ret=null;f?f():home||live?close():net?lobby():G&&G.phase==='over'?showFinal():menu()};
 $('box').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.s){S[d.s]=JSON.parse(d.v);store.set('mj-set',S);$('box').querySelectorAll(`[data-s=${d.s}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(d.s==='mp')draw_();if(['font','ji','nuno'].includes(d.s))setFont();return}
+  if(d.s){S[d.s]=JSON.parse(d.v);store.set('mj-set',S);$('box').querySelectorAll(`[data-s=${d.s}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(d.s==='mp')draw_();if(['font','ji','nuno'].includes(d.s))setFont();if((d.s==='vo'&&S.vo)||d.s==='vt')voiceSet('t',0);return}
+  if(d.w)return voiceSet(d.w[0],+d.w[1]);
   if(d.k)return kick(d.k);
   if(d.j){$('y'+d.j).scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.f){recF=+d.f;return rec()}
@@ -1272,6 +1313,7 @@ $('box').onclick=e=>{
     case'rule':ret=here;return rule();
     case'yaku':ret=here;return yaku();
     case'rec':ret=here;return rec();case'set':ret=here;return setting();
+    case'voice':{const p=ret;ret=()=>{setting();ret=p};return voice()}
     case'wipe':wipe=true;return rec();case'wno':wipe=false;return rec();case'wyes':return wipeAll();
   }
 };
@@ -1399,10 +1441,10 @@ function onD(d){
   if(d.g!==net.g){net.g=d.g;net.hb=Date.now();if(d.g)setView(fromView(JSON.parse(d.g)))}
 }
 function setView(v){
-  const o=G&&net.on?G:null;net.on=true;G=v;live=v.phase!=='over';say=v.say;
+  const o=G&&net.on?G:null;net.on=true;G=v;live=v.phase!=='over';if(o&&v.say&&String(v.say)!==String(say))speak(...v.say);say=v.say;
   const rv=g=>g.P.reduce((a,p)=>a+p.river.length,0),same=o&&o.id===v.id&&o.kn===v.kn&&o.honba===v.honba;
   if(!same||sig(o)!==sig(v)){sel=null;rii=false}
-  if(!same){if(v.phase==='draw'&&v.pos===52&&!v.calls)handStart();if(sheet&&!['yaku','rec','set','rule'].includes(sheet)){sheet='';$('sheet').hidden=true}}
+  if(!same){if(v.phase==='draw'&&v.pos===52&&!v.calls)handStart();if(sheet&&!['yaku','rec','set','rule','voice'].includes(sheet)){sheet='';$('sheet').hidden=true}}
   else if(rv(v)>rv(o))click();else if(v.pos+v.kans>o.pos+o.kans)click(v.turn?.22:.4,950);
   if(v.phase!=='end'&&sheet==='res'){sheet='';$('sheet').hidden=true}
   grun();
